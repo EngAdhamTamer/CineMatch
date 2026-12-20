@@ -1,0 +1,1106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CineMatch — Hybrid Movie Recommender System &amp; Cloud Deployment Report</title>
+  <style>
+    :root {
+      --navy: #0f172a;
+      --navy-soft: #1e293b;
+      --indigo: #4f46e5;
+      --indigo-dark: #3730a3;
+      --indigo-bg: #eef2ff;
+      --sky: #0284c7;
+      --teal: #0d9488;
+      --amber: #d97706;
+      --rose: #e11d48;
+      --slate: #334155;
+      --muted: #64748b;
+      --border: #cbd5e1;
+      --border-soft: #e2e8f0;
+      --bg-soft: #f8fafc;
+      --white: #ffffff;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-print-color-adjust: exact !important;
+      print-color-adjust: exact !important;
+    }
+
+    @page {
+      size: A4;
+      margin: 12mm 13mm 13mm 13mm;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: "Segoe UI", system-ui, -apple-system, BlinkMacSystemFont, Roboto, Arial, sans-serif;
+      font-size: 9.3pt;
+      line-height: 1.44;
+      color: var(--slate);
+      background: var(--white);
+    }
+
+    /* Cover Page */
+    .cover {
+      break-after: page;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      height: 266mm;
+    }
+
+    .cover-hero {
+      background: linear-gradient(135deg, #0f172a 0%, #1e1b4b 58%, #312e81 100%);
+      color: #ffffff;
+      border-radius: 10px;
+      padding: 16px 20px;
+      border-bottom: 4px solid #6366f1;
+    }
+
+    .cover-badge-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 9px;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .pill {
+      display: inline-block;
+      padding: 2.5px 9px;
+      border-radius: 999px;
+      font-size: 7.6pt;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      background: rgba(99, 102, 241, 0.25);
+      border: 1px solid rgba(165, 180, 252, 0.45);
+      color: #e0e7ff;
+    }
+
+    .pill-live {
+      background: rgba(16, 185, 129, 0.2);
+      border-color: rgba(110, 231, 183, 0.55);
+      color: #d1fae5;
+    }
+
+    .cover-title {
+      margin: 0 0 5px 0;
+      font-size: 21.5pt;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      line-height: 1.15;
+      color: #ffffff;
+    }
+
+    .cover-title span {
+      color: #818cf8;
+    }
+
+    .cover-subtitle {
+      margin: 0 0 11px 0;
+      font-size: 10.4pt;
+      font-weight: 400;
+      color: #cbd5e1;
+      line-height: 1.38;
+    }
+
+    .cover-meta-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      border-top: 1px solid rgba(148, 163, 184, 0.3);
+      padding-top: 9px;
+      font-size: 8.3pt;
+    }
+
+    .cover-meta-item b {
+      display: block;
+      font-size: 7.1pt;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: #94a3b8;
+      margin-bottom: 1px;
+    }
+
+    .cover-meta-item span {
+      color: #f8fafc;
+      font-weight: 600;
+    }
+
+    /* KPI strip */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 7px;
+      margin: 10px 0;
+    }
+
+    .kpi-card {
+      background: var(--bg-soft);
+      border: 1px solid var(--border-soft);
+      border-top: 3px solid var(--indigo);
+      border-radius: 7px;
+      padding: 7px 8px;
+      text-align: center;
+    }
+
+    .kpi-val {
+      font-size: 12.2pt;
+      font-weight: 800;
+      color: var(--navy);
+      line-height: 1.2;
+    }
+
+    .kpi-lbl {
+      font-size: 7.2pt;
+      color: var(--muted);
+      margin-top: 2px;
+      font-weight: 600;
+    }
+
+    .cover-section-title {
+      font-size: 9.8pt;
+      font-weight: 700;
+      color: var(--navy);
+      margin: 7px 0 5px 0;
+      padding-bottom: 2px;
+      border-bottom: 2px solid var(--indigo-bg);
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+    }
+
+    .cover table td, .cover table th {
+      padding: 3.5px 6px;
+      font-size: 8.1pt;
+    }
+
+    .cover-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 8pt;
+      color: var(--muted);
+      border-top: 1px solid var(--border-soft);
+      padding-top: 6px;
+    }
+
+    /* Typography & Sections */
+    h1, h2, h3, h4 {
+      color: var(--navy);
+      break-after: avoid;
+      page-break-after: avoid;
+    }
+
+    h2.sec-title {
+      font-size: 12.8pt;
+      font-weight: 800;
+      margin: 12px 0 7px 0;
+      padding: 4px 10px;
+      background: linear-gradient(90deg, var(--indigo-bg) 0%, #ffffff 100%);
+      border-left: 4px solid var(--indigo);
+      border-radius: 0 5px 5px 0;
+      color: var(--navy);
+    }
+
+    h2.sec-title:first-child {
+      margin-top: 0;
+    }
+
+    h3.sub-title {
+      font-size: 10.2pt;
+      font-weight: 700;
+      margin: 9px 0 4px 0;
+      color: var(--indigo-dark);
+    }
+
+    p {
+      margin: 0 0 6px 0;
+      text-align: justify;
+    }
+
+    ul, ol {
+      margin: 3px 0 6px 0;
+      padding-left: 17px;
+    }
+
+    li {
+      margin-bottom: 2.5px;
+    }
+
+    code {
+      font-family: "Cascadia Code", Consolas, "Courier New", monospace;
+      font-size: 8.1pt;
+      background: #f1f5f9;
+      color: #0f172a;
+      padding: 0.5px 3.5px;
+      border-radius: 3px;
+      border: 1px solid #e2e8f0;
+    }
+
+    pre {
+      font-family: "Cascadia Code", Consolas, "Courier New", monospace;
+      font-size: 7.7pt;
+      line-height: 1.35;
+      background: #0f172a;
+      color: #e2e8f0;
+      padding: 7px 10px;
+      border-radius: 6px;
+      overflow-x: hidden;
+      white-space: pre-wrap;
+      word-break: break-word;
+      margin: 5px 0 8px 0;
+      break-inside: avoid;
+    }
+
+    /* Tables */
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 5px 0 8px 0;
+      font-size: 8.3pt;
+      break-inside: avoid;
+    }
+
+    th {
+      background: var(--navy);
+      color: #ffffff;
+      font-weight: 700;
+      text-align: left;
+      padding: 4.5px 6px;
+      border: 1px solid var(--navy);
+      font-size: 8pt;
+    }
+
+    td {
+      padding: 3.8px 6px;
+      border: 1px solid var(--border-soft);
+      vertical-align: top;
+    }
+
+    tbody tr:nth-child(even) {
+      background: var(--bg-soft);
+    }
+
+    tr.highlight-row {
+      background: #eef2ff !important;
+      font-weight: 700;
+      color: var(--navy);
+    }
+
+    .num {
+      text-align: right;
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+
+    /* Callouts & Cards */
+    .callout {
+      background: var(--indigo-bg);
+      border-left: 4px solid var(--indigo);
+      border-radius: 0 6px 6px 0;
+      padding: 7px 10px;
+      margin: 7px 0;
+      break-inside: avoid;
+      font-size: 8.7pt;
+    }
+
+    .callout-warn {
+      background: #fffbeb;
+      border-left-color: var(--amber);
+    }
+
+    .callout-ok {
+      background: #ecfdf5;
+      border-left-color: var(--teal);
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 9px;
+      margin: 5px 0 7px 0;
+      break-inside: avoid;
+    }
+
+    .card {
+      border: 1px solid var(--border-soft);
+      border-radius: 7px;
+      padding: 8px 10px;
+      background: var(--bg-soft);
+      break-inside: avoid;
+    }
+
+    .card-title {
+      font-size: 9.2pt;
+      font-weight: 700;
+      color: var(--navy);
+      margin: 0 0 4px 0;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .tag {
+      font-size: 7.2pt;
+      font-weight: 700;
+      padding: 1px 5.5px;
+      border-radius: 4px;
+      background: var(--indigo-bg);
+      color: var(--indigo-dark);
+      border: 1px solid #c7d2fe;
+    }
+
+    /* Figures & Charts */
+    .figure {
+      border: 1px solid var(--border-soft);
+      border-radius: 8px;
+      padding: 7px;
+      background: #ffffff;
+      margin: 6px 0 8px 0;
+      break-inside: avoid;
+    }
+
+    .figure svg {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+
+    .figure img.shot {
+      display: block;
+      width: auto;
+      max-width: 100%;
+      max-height: 104mm;
+      margin: 0 auto;
+      height: auto;
+      border-radius: 5px;
+      border: 1px solid var(--border);
+    }
+
+    .figcaption {
+      margin-top: 4px;
+      font-size: 7.9pt;
+      color: var(--muted);
+      text-align: center;
+      font-weight: 600;
+    }
+
+    .page-break {
+      break-before: page;
+    }
+
+    .small {
+      font-size: 8pt;
+      color: var(--muted);
+    }
+
+    .keep-together {
+      break-inside: avoid;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ========================= COVER PAGE ========================= -->
+  <section class="cover">
+    <div>
+      <div class="cover-hero">
+        <div class="cover-badge-row">
+          <span class="pill">Recommender Systems &amp; Cloud Computing — Final Team Project</span>
+          <span class="pill pill-live">Live Ubuntu VM Deployment: http://192.168.56.10/</span>
+        </div>
+        <h1 class="cover-title">Cine<span>Match</span>: Hybrid Movie Recommender System</h1>
+        <p class="cover-subtitle">
+          A Containerized Five-Approach Hybrid Recommendation Web Application Deployed on Ubuntu 24.04 LTS with Docker Compose, PostgreSQL, FastAPI, React, and Nginx
+        </p>
+        <div class="cover-meta-grid">
+          <div class="cover-meta-item">
+            <b>Course &amp; Evaluation Weight</b>
+            <span>Recommender Systems &amp; Cloud (30 Marks: 15 + 15)</span>
+          </div>
+          <div class="cover-meta-item">
+            <b>Dataset &amp; Catalogue</b>
+            <span>MovieLens 1M + TMDB Enrichment (4,484 Movies)</span>
+          </div>
+          <div class="cover-meta-item">
+            <b>Deployment Stack</b>
+            <span>Ubuntu 24.04.5 LTS · Docker 29.10.2 · Compose v5.8.1</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="kpi-grid">
+        <div class="kpi-card">
+          <div class="kpi-val">1,000,209</div>
+          <div class="kpi-lbl">MovieLens 1M Ratings</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-val">4,484</div>
+          <div class="kpi-lbl">Seeded Movies (w/ TMDB)</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-val">0.8545</div>
+          <div class="kpi-lbl">Hybrid Rating RMSE</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-val">0.3973</div>
+          <div class="kpi-lbl">Hot Hybrid NDCG@10</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-val">4 Services</div>
+          <div class="kpi-lbl">db · trainer · backend · web</div>
+        </div>
+      </div>
+
+      <div class="cover-section-title">Project Team Roster (8 Students — Edit Names in HTML &amp; Run build_pdf.ps1)</div>
+      <table>
+        <thead>
+          <tr>
+            <th style="width:5%">#</th>
+            <th style="width:30%">Student Name</th>
+            <th style="width:16%">University ID</th>
+            <th style="width:49%">Assigned Module / Responsibility</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>1</td><td>[Student 1 Full Name]</td><td>[ID 1]</td><td>Dataset Engineering, MovieLens 1M Pipeline &amp; TMDB Enrichment</td></tr>
+          <tr><td>2</td><td>[Student 2 Full Name]</td><td>[ID 2]</td><td>Demographic Recommender (Hierarchical Bayesian Shrinkage) &amp; Onboarding</td></tr>
+          <tr><td>3</td><td>[Student 3 Full Name]</td><td>[ID 3]</td><td>Knowledge-Based Recommender (Constraints, Utility &amp; Relaxation) &amp; Wizard</td></tr>
+          <tr><td>4</td><td>[Student 4 Full Name]</td><td>[ID 4]</td><td>Content-Based Recommender (TF-IDF + Metadata) &amp; Item Cold Start</td></tr>
+          <tr><td>5</td><td>[Student 5 Full Name]</td><td>[ID 5]</td><td>Collaborative Filtering (Item-kNN Adjusted Cosine &amp; Shrinkage)</td></tr>
+          <tr><td>6</td><td>[Student 6 Full Name]</td><td>[ID 6]</td><td>Matrix Factorization (Explicit Biased ALS &amp; Implicit WRMF) &amp; Fold-In</td></tr>
+          <tr><td>7</td><td>[Student 7 Full Name]</td><td>[ID 7]</td><td>Hybrid Strategy (Switching + Grid-Tuned Weighting) &amp; Offline Evaluation</td></tr>
+          <tr><td>8</td><td>[Student 8 Full Name]</td><td>[ID 8]</td><td>Dockerfiles, Docker Compose, Nginx Proxy &amp; Ubuntu Server Deployment</td></tr>
+        </tbody>
+      </table>
+
+      <div class="cover-section-title">Executive Summary</div>
+      <p style="margin-bottom:0">
+        <strong>CineMatch</strong> is an end-to-end hybrid movie recommendation web platform built to satisfy both the Recommender Systems and Cloud Computing project tracks. On the recommendation side, CineMatch integrates all five required paradigms — <strong>Demographic</strong>, <strong>Knowledge-Based</strong>, <strong>Content-Based</strong>, <strong>Item-Based Collaborative Filtering</strong>, and <strong>Matrix Factorization</strong> — inside a unified engine that switches strategy by user history length (<em>Cold</em>: 0 ratings, <em>Warm</em>: 1–19 ratings, <em>Hot</em>: &ge; 20 ratings), blends z-normalised scores with grid-searched weights, solves both new-user and new-item cold start, and explains every recommendation in plain language. On the cloud side, the entire stack is containerized into four Docker services (<code>db</code>, <code>trainer</code>, <code>backend</code>, <code>web</code>) and deployed on an <strong>Ubuntu 24.04.5 LTS</strong> virtual machine accessible via browser at <code>http://192.168.56.10/</code>.
+      </p>
+    </div>
+
+    <div class="cover-footer">
+      <span>CineMatch — Recommender Systems &amp; Cloud Final Project</span>
+      <span>Report Date: December 12, 2026</span>
+    </div>
+  </section>
+
+  <!-- ========================= SECTION 1 ========================= -->
+  <h2 class="sec-title">1. Overview &amp; Project Requirements Compliance</h2>
+  <p>
+    Users register with basic demographic attributes and favourite genres, optionally rate onboarding films, browse or search a 4,484-movie catalogue, rate movies from 1 to 5 stars, run interactive constraint searches in the <em>Movie Night Wizard</em>, inspect side-by-side model outputs in the <em>Approach Lab</em>, and view reproducible offline benchmarks on the <em>Evaluation</em> page. Every requirement specified in the course project brief is mapped below:
+  </p>
+
+  <table>
+    <thead>
+      <tr>
+        <th style="width:26%">Brief Requirement</th>
+        <th style="width:58%">CineMatch Implementation</th>
+        <th style="width:16%">Status</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>Public Dataset &amp; 1–5 Star Ratings</td>
+        <td>MovieLens 1M (6,040 users, 3,883 movies, 1,000,209 ratings 1–5) + TMDB enrichment &amp; cold-start catalogue (4,484 movies seeded).</td>
+        <td><strong>Completed</strong></td>
+      </tr>
+      <tr>
+        <td>Five Recommender Approaches</td>
+        <td>Demographic (Bayesian shrinkage), Knowledge-Based (utility + relaxation), Content-Based (TF-IDF), Collaborative Filtering (Item-kNN), Matrix Factorization (Explicit + Implicit ALS).</td>
+        <td><strong>Completed</strong></td>
+      </tr>
+      <tr>
+        <td>Hybrid Strategy + Cold Start</td>
+        <td>Stage switching (Cold / Warm / Hot) + z-score weighted blending with coverage damping; new-user demographic/KB + fold-in; new-item content+KB + exploration boost.</td>
+        <td><strong>Completed</strong></td>
+      </tr>
+      <tr>
+        <td>Evaluation Metrics</td>
+        <td>Offline per-user 80/20 evaluation on MovieLens 1M reporting Precision@10, Recall@10, NDCG@10, Catalogue Coverage, RMSE, and MAE.</td>
+        <td><strong>Completed</strong></td>
+      </tr>
+      <tr>
+        <td>Dockerfiles &amp; Docker Compose</td>
+        <td><code>backend/Dockerfile</code>, multi-stage <code>frontend/Dockerfile</code>, <code>frontend/nginx.conf</code>, and 4-service <code>docker-compose.yml</code> with healthchecks &amp; volumes.</td>
+        <td><strong>Completed</strong></td>
+      </tr>
+      <tr>
+        <td>Ubuntu Server Deployment &amp; IP Access</td>
+        <td>Deployed on Ubuntu 24.04.5 LTS VM (<code>CineMatch-Ubuntu</code>) behind UFW (ports 22, 80) and verified live via <code>http://192.168.56.10/</code>.</td>
+        <td><strong>Verified Live</strong></td>
+      </tr>
+    </tbody>
+  </table>
+
+  <!-- ========================= SECTION 2 ========================= -->
+  <h2 class="sec-title">2. Dataset &amp; Catalogue Engineering</h2>
+  <p>
+    The offline training and evaluation benchmark uses <strong>MovieLens 1M</strong> (GroupLens), supplemented during engine build with community tags/links from <code>ml-latest-small</code> and metadata cached from The Movie Database (TMDB).
+  </p>
+
+  <div class="grid-2">
+    <div>
+      <h3 class="sub-title">2.1 MovieLens 1M Statistics</h3>
+      <table>
+        <thead><tr><th>Property</th><th class="num">Value</th></tr></thead>
+        <tbody>
+          <tr><td>Total Users (<code>&ge; 20</code> ratings each)</td><td class="num">6,040</td></tr>
+          <tr><td>Total Movies (18 genres)</td><td class="num">3,883</td></tr>
+          <tr><td>Total Ratings (1–5 stars)</td><td class="num">1,000,209</td></tr>
+          <tr><td>Matrix Sparsity</td><td class="num">95.74%</td></tr>
+          <tr><td>User Demographics</td><td class="num">Gender, 7 Age Groups, 21 Occupations</td></tr>
+          <tr><td>Extended Web Catalogue (seeded)</td><td class="num">4,484 movies (+601 TMDB imports)</td></tr>
+        </tbody>
+      </table>
+      <p class="small">
+        <strong>Catalogue Extension Note:</strong> MovieLens 1M stops at the year 2000 and contains almost no Egyptian cinema. <code>recsys/tmdb_import.py</code> imports ~400 well-known post-2000 releases and ~200 Egyptian films with posters and overviews into dedicated <em>New releases</em> and <em>Egyptian cinema</em> rows. Because they have zero MovieLens ratings, they act as item cold-start items and do not alter offline evaluation numbers.
+      </p>
+    </div>
+
+    <div class="figure">
+      <svg viewBox="0 0 460 225" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="MovieLens 1M Rating Distribution">
+        <rect x="0" y="0" width="460" height="225" fill="#ffffff" />
+        <text x="230" y="18" text-anchor="middle" font-size="11.5" font-weight="700" fill="#0f172a">MovieLens 1M Rating Distribution (1,000,209 Ratings)</text>
+        <line x1="72" y1="32" x2="72" y2="195" stroke="#cbd5e1" stroke-width="1"/>
+        <line x1="142" y1="32" x2="142" y2="195" stroke="#f1f5f9" stroke-width="1"/>
+        <line x1="212" y1="32" x2="212" y2="195" stroke="#f1f5f9" stroke-width="1"/>
+        <line x1="282" y1="32" x2="282" y2="195" stroke="#f1f5f9" stroke-width="1"/>
+        <line x1="352" y1="32" x2="352" y2="195" stroke="#f1f5f9" stroke-width="1"/>
+        <!-- Max bar width: 348,971 -> 248px -->
+        <text x="64" y="53" text-anchor="end" font-size="10" font-weight="700" fill="#334155">5 Stars</text>
+        <rect x="72" y="38" width="161" height="22" rx="4" fill="#4f46e5"/>
+        <text x="239" y="53" font-size="9.2" font-weight="700" fill="#0f172a">226,310 (22.6%)</text>
+
+        <text x="64" y="86" text-anchor="end" font-size="10" font-weight="700" fill="#334155">4 Stars</text>
+        <rect x="72" y="71" width="248" height="22" rx="4" fill="#6366f1"/>
+        <text x="326" y="86" font-size="9.2" font-weight="700" fill="#0f172a">348,971 (34.9%)</text>
+
+        <text x="64" y="119" text-anchor="end" font-size="10" font-weight="700" fill="#334155">3 Stars</text>
+        <rect x="72" y="104" width="186" height="22" rx="4" fill="#0ea5e9"/>
+        <text x="264" y="119" font-size="9.2" font-weight="700" fill="#0f172a">261,197 (26.1%)</text>
+
+        <text x="64" y="152" text-anchor="end" font-size="10" font-weight="700" fill="#334155">2 Stars</text>
+        <rect x="72" y="137" width="76" height="22" rx="4" fill="#f59e0b"/>
+        <text x="154" y="152" font-size="9.2" font-weight="700" fill="#0f172a">107,557 (10.8%)</text>
+
+        <text x="64" y="185" text-anchor="end" font-size="10" font-weight="700" fill="#334155">1 Star</text>
+        <rect x="72" y="170" width="40" height="22" rx="4" fill="#ef4444"/>
+        <text x="118" y="185" font-size="9.2" font-weight="700" fill="#0f172a">56,174 (5.6%)</text>
+
+        <text x="230" y="214" text-anchor="middle" font-size="8.5" fill="#64748b">57.5% of ratings are positive (&ge; 4 stars, threshold used for relevance in Top-10 ranking)</text>
+      </svg>
+      <div class="figcaption">Figure 1: Exact rating distribution across the 1,000,209 MovieLens 1M interactions.</div>
+    </div>
+  </div>
+
+  <!-- ========================= SECTION 3 ========================= -->
+  <h2 class="sec-title">3. System Design &amp; Architecture</h2>
+  <p>
+    CineMatch separates offline model training from online serving while sharing artifacts cleanly through a Docker volume. The React single-page frontend communicates exclusively through Nginx over port <code>80</code>, keeping the FastAPI application server and PostgreSQL database isolated on the private Docker bridge network.
+  </p>
+
+  <div class="figure">
+    <svg viewBox="0 0 760 232" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="CineMatch System and Cloud Architecture">
+      <defs>
+        <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+          <path d="M 0 1 L 10 5 L 0 9 z" fill="#475569"/>
+        </marker>
+      </defs>
+      <rect x="148" y="6" width="602" height="218" rx="10" fill="#f8fafc" stroke="#94a3b8" stroke-width="1.5" stroke-dasharray="6,3"/>
+      <text x="162" y="24" font-size="10" font-weight="700" fill="#0f172a">Ubuntu 24.04.5 LTS VM (CineMatch-Ubuntu · Static IP: 192.168.56.10 · UFW: 22/tcp, 80/tcp)</text>
+
+      <rect x="164" y="36" width="570" height="174" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
+      <text x="176" y="52" font-size="8.8" font-weight="700" fill="#4f46e5">Docker Compose Bridge Network (cinematch_default)</text>
+
+      <rect x="10" y="70" width="114" height="68" rx="8" fill="#0f172a"/>
+      <text x="67" y="94" text-anchor="middle" font-size="10.5" font-weight="700" fill="#ffffff">Web Browser</text>
+      <text x="67" y="110" text-anchor="middle" font-size="8.2" fill="#cbd5e1">http://192.168.56.10/</text>
+      <text x="67" y="124" text-anchor="middle" font-size="7.8" fill="#818cf8">Client SPA + API</text>
+
+      <rect x="178" y="66" width="136" height="76" rx="8" fill="#eef2ff" stroke="#4f46e5" stroke-width="1.6"/>
+      <text x="246" y="86" text-anchor="middle" font-size="10" font-weight="800" fill="#312e81">web (Nginx 1.27)</text>
+      <text x="246" y="101" text-anchor="middle" font-size="8.2" fill="#334155">Port 80:80 (Public)</text>
+      <text x="246" y="115" text-anchor="middle" font-size="8" fill="#475569">Serves React dist/</text>
+      <text x="246" y="129" text-anchor="middle" font-size="8" fill="#475569">Proxies /api/ &rarr; backend</text>
+
+      <rect x="352" y="66" width="166" height="76" rx="8" fill="#ecfeff" stroke="#0284c7" stroke-width="1.6"/>
+      <text x="435" y="86" text-anchor="middle" font-size="10" font-weight="800" fill="#0c4a6e">backend (FastAPI)</text>
+      <text x="435" y="101" text-anchor="middle" font-size="8.2" fill="#334155">Uvicorn :8000 (Internal)</text>
+      <text x="435" y="115" text-anchor="middle" font-size="8" fill="#475569">JWT Auth + REST API</text>
+      <text x="435" y="129" text-anchor="middle" font-size="8" fill="#475569">CineMatch Hybrid Engine</text>
+
+      <rect x="562" y="66" width="154" height="60" rx="8" fill="#ecfdf5" stroke="#0d9488" stroke-width="1.6"/>
+      <text x="639" y="86" text-anchor="middle" font-size="10" font-weight="800" fill="#134e4a">db (PostgreSQL 16)</text>
+      <text x="639" y="101" text-anchor="middle" font-size="8.2" fill="#334155">Port 5432 (Internal)</text>
+      <text x="639" y="115" text-anchor="middle" font-size="8" fill="#475569">users · movies · ratings</text>
+
+      <rect x="178" y="156" width="174" height="44" rx="7" fill="#fffbeb" stroke="#d97706" stroke-width="1.4"/>
+      <text x="265" y="174" text-anchor="middle" font-size="9.4" font-weight="700" fill="#78350f">trainer (One-Shot Job)</text>
+      <text x="265" y="189" text-anchor="middle" font-size="8" fill="#92400e">python -m recsys.train (Exited 0)</text>
+
+      <rect x="382" y="156" width="152" height="44" rx="7" fill="#f1f5f9" stroke="#64748b" stroke-width="1.4"/>
+      <text x="458" y="174" text-anchor="middle" font-size="9" font-weight="700" fill="#0f172a">Vol: cinematch_modeldata</text>
+      <text x="458" y="189" text-anchor="middle" font-size="7.8" fill="#475569">model.joblib · eval · movies.json</text>
+
+      <rect x="562" y="156" width="154" height="44" rx="7" fill="#f1f5f9" stroke="#64748b" stroke-width="1.4"/>
+      <text x="639" y="174" text-anchor="middle" font-size="9" font-weight="700" fill="#0f172a">Vol: cinematch_pgdata</text>
+      <text x="639" y="189" text-anchor="middle" font-size="7.8" fill="#475569">/var/lib/postgresql/data</text>
+
+      <line x1="124" y1="104" x2="176" y2="104" stroke="#475569" stroke-width="1.6" marker-end="url(#arrow)"/>
+      <text x="150" y="97" text-anchor="middle" font-size="7.6" font-weight="700" fill="#334155">:80</text>
+      <line x1="314" y1="104" x2="350" y2="104" stroke="#475569" stroke-width="1.6" marker-end="url(#arrow)"/>
+      <text x="332" y="97" text-anchor="middle" font-size="7.4" font-weight="700" fill="#334155">/api</text>
+      <line x1="518" y1="96" x2="560" y2="96" stroke="#475569" stroke-width="1.6" marker-end="url(#arrow)"/>
+      <line x1="352" y1="178" x2="380" y2="178" stroke="#475569" stroke-width="1.5" marker-end="url(#arrow)"/>
+      <line x1="458" y1="156" x2="458" y2="144" stroke="#475569" stroke-width="1.5" marker-end="url(#arrow)"/>
+      <line x1="639" y1="126" x2="639" y2="154" stroke="#475569" stroke-width="1.5" marker-end="url(#arrow)"/>
+    </svg>
+    <div class="figcaption">Figure 2: End-to-end containerized architecture deployed inside Ubuntu 24.04.5 LTS.</div>
+  </div>
+
+  <div class="grid-2">
+    <div class="card">
+      <div class="card-title">Database Schema (PostgreSQL 16) <span class="tag">backend/app/models.py</span></div>
+      <ul>
+        <li><code>users</code>: <code>id</code>, <code>username</code> (unique), <code>password_hash</code> (bcrypt), <code>gender</code>, <code>age</code>, <code>occupation</code>, <code>favorite_genres</code>, <code>is_admin</code>, <code>created_at</code>.</li>
+        <li><code>movies</code>: <code>id</code> (MovieLens ID), <code>title</code>, <code>year</code>, <code>genres</code>, <code>overview</code>, <code>poster_url</code>, <code>director</code>, <code>cast</code>, <code>runtime</code>, <code>tags</code>, <code>certification</code>, <code>family_friendly</code>, <code>collection</code>, <code>avg_rating</code>, <code>num_ratings</code>, <code>is_new</code>.</li>
+        <li><code>ratings</code>: <code>id</code>, <code>user_id</code> (FK), <code>movie_id</code> (FK), <code>rating</code> (1–5), <code>created_at</code>, with <code>UniqueConstraint("user_id", "movie_id")</code>.</li>
+      </ul>
+    </div>
+    <div class="card">
+      <div class="card-title">REST API Endpoints <span class="tag">FastAPI · /api/docs</span></div>
+      <ul>
+        <li><code>POST /api/auth/register</code>, <code>/login</code>, <code>GET|PUT /api/auth/me</code> (JWT auth).</li>
+        <li><code>GET /api/movies</code> (search, genre/collection/family-friendly filters), <code>GET /api/movies/{id}</code>, <code>POST /api/movies</code> (admin item cold start).</li>
+        <li><code>GET|PUT|DELETE /api/ratings</code> (live 1–5 rating updates).</li>
+        <li><code>GET /api/recommendations/home</code>, <code>/lab</code>, <code>/onboarding</code>, <code>POST /api/recommendations/wizard</code>, <code>GET /api/evaluation</code>, <code>GET /api/health</code>.</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- ========================= SECTION 4 ========================= -->
+  <h2 class="sec-title">4. Five Recommender Approaches &amp; Where Each Is Used</h2>
+  <p>
+    Rather than forcing one algorithm to solve every product scenario, CineMatch assigns each of the five required approaches to the touchpoints where its signal is strongest, while also combining them inside the hybrid engine.
+  </p>
+
+  <table>
+    <thead>
+      <tr>
+        <th style="width:17%">Approach</th>
+        <th style="width:27%">Model &amp; Core Parameters</th>
+        <th style="width:28%">Where It Appears in the App</th>
+        <th style="width:28%">Why It Fits Best There</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>Demographic</strong><br><code>demographic.py</code></td>
+        <td>4-level hierarchical Bayesian shrinkage (<code>m = 10.0</code>); score = <code>0.65·quality + 0.35·pop</code></td>
+        <td><em>"Popular with people like you"</em> row; onboarding picks; 70% of Cold &amp; 50% of Warm hybrid</td>
+        <td>Requires only sign-up demographics (gender, age, occupation), delivering instant recommendations with zero ratings.</td>
+      </tr>
+      <tr>
+        <td><strong>Knowledge-Based</strong><br><code>knowledge.py</code></td>
+        <td>Hard filtering + utility ranking + 6-step gradual constraint relaxation</td>
+        <td><strong>Movie Night Wizard</strong> page; <em>"From your favourite genres"</em> row; 30% Cold / 40% Warm / 10% Hot</td>
+        <td>Captures explicit contextual intent (mood, era, min rating, runtime, hidden gem vs. mainstream) without needing history.</td>
+      </tr>
+      <tr>
+        <td><strong>Content-Based</strong><br><code>content.py</code></td>
+        <td>TF-IDF (20k vocab, <code>min_df=2</code>, L2 norm) + rating-weighted profile (<code>r - 2.5</code>); kNN (<code>k=30</code>)</td>
+        <td><em>"Because you liked X"</em> row; <em>"More like this"</em> on movie pages; <strong>new-item cold start</strong> (60%)</td>
+        <td>Works from the first rating and is the only model capable of recommending brand-new unrated movies immediately.</td>
+      </tr>
+      <tr>
+        <td><strong>Collaborative Filtering</strong><br><code>collaborative.py</code></td>
+        <td>Item-based kNN (top-50 positive neighbours, adjusted cosine, shrinkage = 25.0)</td>
+        <td><em>"People with your taste also loved"</em>; <em>"People who liked this also liked"</em>; 20% Hot hybrid</td>
+        <td>Learns subtle co-watching taste patterns beyond genre labels; item-item similarity works for new users without retraining.</td>
+      </tr>
+      <tr>
+        <td><strong>Matrix Factorization</strong><br><code>mf.py</code></td>
+        <td>Explicit biased ALS (48 factors, <code>reg=0.05</code>, 15 iters) + Implicit WRMF (64 factors, <code>reg=10</code>, <code>&alpha;=3</code>, 12 iters)</td>
+        <td>Leads <em>"Top picks for you"</em> (60% Hot hybrid); <em>"&starf; predicted for you"</em> on movie pages</td>
+        <td>Highest overall accuracy once history exists; closed-form user <strong>fold-in</strong> updates latent factors immediately on new ratings.</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <div class="grid-2">
+    <div class="card">
+      <div class="card-title">Algorithmic Highlights: Demographic &amp; Knowledge</div>
+      <p>
+        <strong>Demographic Shrinkage:</strong> Estimates per-segment movie ratings along <code>global &rarr; (age) &rarr; (gender, age) &rarr; (gender, age, occupation)</code> via <code>(sum + m &middot; parent) / (count + m)</code> with <code>m = 10.0</code>, preventing noisy estimates on small demographic cells.
+      </p>
+      <p style="margin-bottom:0">
+        <strong>Gradual Relaxation:</strong> In <code>KnowledgeModel</code>, utility blends genre match (<code>0.45</code>), Bayesian quality (<code>0.35</code>, or <code>0.50</code> for hidden gems), and popularity. If too few films pass, constraints relax sequentially in order: <code>max_runtime &rarr; min_rating &rarr; popularity &rarr; years (&plusmn;10y) &rarr; exclude_genres &rarr; genres</code>, notifying the user explicitly.
+      </p>
+    </div>
+    <div class="card">
+      <div class="card-title">Algorithmic Highlights: Content, CF &amp; Dual ALS</div>
+      <p>
+        <strong>Weighted Content Document:</strong> Each movie combines <code>3&times;</code> genres, <code>2&times;</code> decade, title, MovieLens tags, TMDB overview &amp; keywords, <code>2&times;</code> director, and cast tokens into a 20,000-term TF-IDF vector.
+      </p>
+      <p style="margin-bottom:0">
+        <strong>Explicit vs. Implicit MF:</strong> Explicit biased ALS (<code>&mu; + b<sub>u</sub> + b<sub>i</sub> + p<sub>u</sub>&middot;q<sub>i</sub></code>) minimizes star-rating RMSE, whereas Implicit WRMF (confidence <code>c<sub>ui</sub> = 1 + &alpha;&middot;r<sub>ui</sub></code>) treats watched vs. unwatched interactions properly for top-10 ranking. Both fold in new web users in one closed-form ridge step.
+      </p>
+    </div>
+  </div>
+
+  <!-- ========================= SECTION 5 ========================= -->
+  <div class="keep-together">
+    <h2 class="sec-title">5. Hybrid Strategy, Cold Start &amp; Explainability</h2>
+    <p>
+      CineMatch implements a <strong>stage-switching + z-normalised weighted hybrid</strong> (<code>backend/recsys/hybrid.py</code>). Because single-model raw outputs live on incompatible scales (star ratings vs. cosine similarity vs. implicit dot products), each component's scores are z-normalised across candidate items before blending.
+    </p>
+
+    <table>
+      <thead>
+        <tr>
+          <th>User Stage</th>
+          <th>Rating Count</th>
+          <th class="num">Demographic</th>
+          <th class="num">Knowledge</th>
+          <th class="num">Content</th>
+          <th class="num">Item-kNN (CF)</th>
+          <th class="num">Implicit MF</th>
+          <th>Blending &amp; Partial Evidence Rule</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Cold</strong></td>
+          <td>0 ratings</td>
+          <td class="num"><strong>70%</strong></td>
+          <td class="num"><strong>30%</strong></td>
+          <td class="num">0%</td>
+          <td class="num">0%</td>
+          <td class="num">0%</td>
+          <td rowspan="3">Missing components are excluded per item and weights renormalized, scaled by <code>0.5 + 0.5 &middot; coverage</code> so partial evidence never beats full evidence.</td>
+        </tr>
+        <tr>
+          <td><strong>Warm</strong></td>
+          <td>1–19 ratings</td>
+          <td class="num"><strong>50%</strong></td>
+          <td class="num"><strong>40%</strong></td>
+          <td class="num">0%</td>
+          <td class="num">0%</td>
+          <td class="num"><strong>10%</strong></td>
+        </tr>
+        <tr>
+          <td><strong>Hot</strong></td>
+          <td>&ge; 20 ratings</td>
+          <td class="num">0%</td>
+          <td class="num"><strong>10%</strong></td>
+          <td class="num"><strong>10%</strong></td>
+          <td class="num"><strong>20%</strong></td>
+          <td class="num"><strong>60%</strong></td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div class="callout">
+      <strong>Cold-Start Handling &amp; Family-Friendly Constraint:</strong>
+      <strong>(1) New User:</strong> Instantly receives Demographic + Knowledge-Based rows from sign-up profile plus tailored onboarding films; once ratings are added, Item-kNN and closed-form MF fold-in personalize results immediately without retraining.
+      <strong>(2) New Item (Admin Add Movie):</strong> Unrated items switch per-item to <code>60% Content + 40% Knowledge</code> at <code>ITEM_COLD_FACTOR = 0.85</code>, with an exploration boost (<code>NEW_ITEM_BOOST = +0.75</code> z-units when above average) so new additions surface and collect ratings — whereas the 601 imported TMDB films omit the boost so they populate dedicated rows without flooding top picks.
+      <strong>(3) Explainability &amp; Family Filter:</strong> Every card displays the dominant component's reason (e.g., <em>"Matches your taste profile (matrix factorisation)"</em>). The Family-Friendly row enforces US certification <code>G</code> or <code>PG</code> (pre-1985 restricted to Children's/Animation) and excludes sexual TMDB keywords.
+    </div>
+  </div>
+
+  <!-- ========================= SECTION 6 ========================= -->
+  <h2 class="sec-title page-break">6. Offline Evaluation Methodology &amp; Results</h2>
+  <p>
+    Evaluated in <code>recsys/evaluate.py</code> (runtime <code>285.6s</code>) using a reproducible <strong>per-user random 80/20 split</strong> (<code>seed = 42</code>): <code>800,193</code> training ratings and <code>200,016</code> held-out test ratings. Relevance is defined as held-out rating <code>&ge; 4</code>, and candidates include all items unrated by the user in training. Stage weights were grid-searched (step <code>0.1</code>) to maximize NDCG@10 on <code>500</code> tuning users, then evaluated strictly on <code>1,500</code> separate test users.
+  </p>
+
+  <div class="grid-2">
+    <div>
+      <h3 class="sub-title">6.1 Rating Prediction (200,016 Held-Out Ratings)</h3>
+      <table>
+        <thead>
+          <tr><th>Model</th><th class="num">RMSE &darr;</th><th class="num">MAE &darr;</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>User mean + item bias (baseline)</td><td class="num">0.9358</td><td class="num">0.7364</td></tr>
+          <tr><td>Demographic</td><td class="num">0.9858</td><td class="num">0.7870</td></tr>
+          <tr><td>Content-based (content-kNN)</td><td class="num">0.9881</td><td class="num">0.7857</td></tr>
+          <tr><td>Collaborative filtering (item-kNN)</td><td class="num">0.9107</td><td class="num">0.7020</td></tr>
+          <tr><td>Matrix factorization (explicit biased ALS)</td><td class="num">0.8656</td><td class="num">0.6781</td></tr>
+          <tr class="highlight-row"><td>Hybrid (weighted)</td><td class="num">0.8545</td><td class="num">0.6717</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="figure">
+      <svg viewBox="0 0 430 192" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="NDCG@10 Comparison Across Stages">
+        <rect x="0" y="0" width="430" height="192" fill="#ffffff"/>
+        <text x="215" y="15" text-anchor="middle" font-size="11" font-weight="700" fill="#0f172a">NDCG@10 Across Cold, Warm &amp; Hot User Stages</text>
+        <line x1="48" y1="32" x2="48" y2="152" stroke="#94a3b8" stroke-width="1"/>
+        <line x1="48" y1="152" x2="412" y2="152" stroke="#94a3b8" stroke-width="1"/>
+        <line x1="48" y1="125.3" x2="412" y2="125.3" stroke="#e2e8f0" stroke-width="1"/>
+        <text x="42" y="128" text-anchor="end" font-size="8" fill="#64748b">0.10</text>
+        <line x1="48" y1="98.7" x2="412" y2="98.7" stroke="#e2e8f0" stroke-width="1"/>
+        <text x="42" y="102" text-anchor="end" font-size="8" fill="#64748b">0.20</text>
+        <line x1="48" y1="72" x2="412" y2="72" stroke="#e2e8f0" stroke-width="1"/>
+        <text x="42" y="75" text-anchor="end" font-size="8" fill="#64748b">0.30</text>
+        <line x1="48" y1="45.3" x2="412" y2="45.3" stroke="#e2e8f0" stroke-width="1"/>
+        <text x="42" y="48" text-anchor="end" font-size="8" fill="#64748b">0.40</text>
+
+        <rect x="66" y="104.5" width="18" height="47.5" fill="#94a3b8" rx="2"/>
+        <text x="75" y="101" text-anchor="middle" font-size="7" font-weight="700" fill="#475569">.178</text>
+        <rect x="87" y="108.0" width="18" height="44.0" fill="#0ea5e9" rx="2"/>
+        <text x="96" y="104.5" text-anchor="middle" font-size="7" font-weight="700" fill="#0369a1">.165</text>
+        <rect x="108" y="120.3" width="18" height="31.7" fill="#14b8a6" rx="2"/>
+        <text x="117" y="117" text-anchor="middle" font-size="7" font-weight="700" fill="#0f766e">.119</text>
+        <rect x="129" y="105.0" width="18" height="47.0" fill="#4f46e5" rx="2"/>
+        <text x="138" y="101.5" text-anchor="middle" font-size="7" font-weight="700" fill="#312e81">.176</text>
+        <text x="106" y="165" text-anchor="middle" font-size="8.5" font-weight="700" fill="#0f172a">Cold (0)</text>
+
+        <rect x="180" y="115.7" width="18" height="36.3" fill="#f59e0b" rx="2"/>
+        <text x="189" y="112" text-anchor="middle" font-size="7" font-weight="700" fill="#b45309">.136</text>
+        <rect x="201" y="115.5" width="18" height="36.5" fill="#ec4899" rx="2"/>
+        <text x="210" y="112" text-anchor="middle" font-size="7" font-weight="700" fill="#9d174d">.137</text>
+        <rect x="222" y="118.9" width="18" height="33.1" fill="#8b5cf6" rx="2"/>
+        <text x="231" y="115.5" text-anchor="middle" font-size="7" font-weight="700" fill="#5b21b6">.124</text>
+        <rect x="243" y="102.4" width="18" height="49.6" fill="#4f46e5" rx="2"/>
+        <text x="252" y="99" text-anchor="middle" font-size="7" font-weight="700" fill="#312e81">.186</text>
+        <text x="220" y="165" text-anchor="middle" font-size="8.5" font-weight="700" fill="#0f172a">Warm (5)</text>
+
+        <rect x="296" y="76.4" width="18" height="75.6" fill="#f59e0b" rx="2"/>
+        <text x="305" y="72.5" text-anchor="middle" font-size="7" font-weight="700" fill="#b45309">.284</text>
+        <rect x="317" y="55.4" width="18" height="96.6" fill="#ec4899" rx="2"/>
+        <text x="326" y="51.5" text-anchor="middle" font-size="7" font-weight="700" fill="#9d174d">.362</text>
+        <rect x="338" y="55.0" width="18" height="97.0" fill="#8b5cf6" rx="2"/>
+        <text x="347" y="51.5" text-anchor="middle" font-size="7" font-weight="700" fill="#5b21b6">.364</text>
+        <rect x="359" y="46.1" width="18" height="105.9" fill="#4f46e5" rx="2"/>
+        <text x="368" y="42" text-anchor="middle" font-size="7.3" font-weight="800" fill="#312e81">.397</text>
+        <text x="336" y="165" text-anchor="middle" font-size="8.5" font-weight="700" fill="#0f172a">Hot (&ge; 20)</text>
+
+        <rect x="50" y="175" width="8" height="8" fill="#94a3b8"/><text x="61" y="182" font-size="7.3" fill="#334155">Pop</text>
+        <rect x="86" y="175" width="8" height="8" fill="#0ea5e9"/><text x="97" y="182" font-size="7.3" fill="#334155">Demo</text>
+        <rect x="128" y="175" width="8" height="8" fill="#14b8a6"/><text x="139" y="182" font-size="7.3" fill="#334155">KB</text>
+        <rect x="160" y="175" width="8" height="8" fill="#f59e0b"/><text x="171" y="182" font-size="7.3" fill="#334155">Item-kNN</text>
+        <rect x="218" y="175" width="8" height="8" fill="#ec4899"/><text x="229" y="182" font-size="7.3" fill="#334155">Implicit MF</text>
+        <rect x="285" y="175" width="8" height="8" fill="#8b5cf6"/><text x="296" y="182" font-size="7.3" fill="#334155">Hand Hybrid</text>
+        <rect x="352" y="175" width="8" height="8" fill="#4f46e5"/><text x="363" y="182" font-size="7.3" font-weight="700" fill="#312e81">Tuned Hybrid</text>
+      </svg>
+      <div class="figcaption">Figure 3: Tuned Hybrid outperforms every single model and hand-set weights in Warm and Hot stages.</div>
+    </div>
+  </div>
+
+  <h3 class="sub-title">6.2 Top-10 Ranking Metrics Across Hot, Warm, and Cold Stages</h3>
+  <table style="font-size:8pt">
+    <thead>
+      <tr>
+        <th>Stage</th>
+        <th>Model</th>
+        <th class="num">Precision@10</th>
+        <th class="num">Recall@10</th>
+        <th class="num">NDCG@10</th>
+        <th class="num">Coverage</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr><td rowspan="8"><strong>Hot</strong><br><span class="small">(All train)</span></td><td>Popularity (baseline)</td><td class="num">0.1525</td><td class="num">0.0858</td><td class="num">0.1782</td><td class="num">1.47%</td></tr>
+      <tr><td>Demographic</td><td class="num">0.1438</td><td class="num">0.0801</td><td class="num">0.1649</td><td class="num">3.89%</td></tr>
+      <tr><td>Knowledge-based</td><td class="num">0.0957</td><td class="num">0.0578</td><td class="num">0.1187</td><td class="num">5.33%</td></tr>
+      <tr><td>Content-based</td><td class="num">0.0271</td><td class="num">0.0275</td><td class="num">0.0299</td><td class="num">17.20%</td></tr>
+      <tr><td>Collaborative filtering (item-kNN)</td><td class="num">0.2353</td><td class="num">0.1474</td><td class="num">0.2836</td><td class="num">14.01%</td></tr>
+      <tr><td>Matrix factorization (implicit ALS)</td><td class="num">0.2942</td><td class="num">0.2195</td><td class="num">0.3621</td><td class="num">23.64%</td></tr>
+      <tr><td>Hybrid (hand-set weights)</td><td class="num">0.2908</td><td class="num">0.2075</td><td class="num">0.3637</td><td class="num">17.90%</td></tr>
+      <tr class="highlight-row"><td>Hybrid (tuned weights)</td><td class="num">0.3233</td><td class="num">0.2264</td><td class="num">0.3973</td><td class="num">19.91%</td></tr>
+
+      <tr><td rowspan="8"><strong>Warm</strong><br><span class="small">(5 ratings)</span></td><td>Popularity (baseline)</td><td class="num">0.1525</td><td class="num">0.0858</td><td class="num">0.1782</td><td class="num">1.47%</td></tr>
+      <tr><td>Demographic</td><td class="num">0.1438</td><td class="num">0.0801</td><td class="num">0.1649</td><td class="num">3.89%</td></tr>
+      <tr><td>Knowledge-based</td><td class="num">0.0957</td><td class="num">0.0578</td><td class="num">0.1187</td><td class="num">5.33%</td></tr>
+      <tr><td>Content-based</td><td class="num">0.0255</td><td class="num">0.0161</td><td class="num">0.0343</td><td class="num">51.69%</td></tr>
+      <tr><td>Collaborative filtering (item-kNN)</td><td class="num">0.1159</td><td class="num">0.0633</td><td class="num">0.1362</td><td class="num">32.73%</td></tr>
+      <tr><td>Matrix factorization (implicit ALS)</td><td class="num">0.1104</td><td class="num">0.0689</td><td class="num">0.1369</td><td class="num">20.11%</td></tr>
+      <tr><td>Hybrid (hand-set weights)</td><td class="num">0.1025</td><td class="num">0.0599</td><td class="num">0.1240</td><td class="num">33.25%</td></tr>
+      <tr class="highlight-row"><td>Hybrid (tuned weights)</td><td class="num">0.1571</td><td class="num">0.1000</td><td class="num">0.1860</td><td class="num">8.76%</td></tr>
+
+      <tr><td rowspan="5"><strong>Cold</strong><br><span class="small">(0 ratings)</span></td><td>Popularity (baseline)</td><td class="num">0.1525</td><td class="num">0.0858</td><td class="num">0.1782</td><td class="num">1.47%</td></tr>
+      <tr><td>Demographic</td><td class="num">0.1438</td><td class="num">0.0801</td><td class="num">0.1649</td><td class="num">3.89%</td></tr>
+      <tr><td>Knowledge-based</td><td class="num">0.0957</td><td class="num">0.0578</td><td class="num">0.1187</td><td class="num">5.33%</td></tr>
+      <tr><td>Hybrid (hand-set weights)</td><td class="num">0.1452</td><td class="num">0.0862</td><td class="num">0.1715</td><td class="num">5.49%</td></tr>
+      <tr class="highlight-row"><td>Hybrid (tuned weights)</td><td class="num">0.1484</td><td class="num">0.0871</td><td class="num">0.1761</td><td class="num">5.20%</td></tr>
+    </tbody>
+  </table>
+
+  <div class="callout callout-ok" style="font-size:8.4pt; padding:6px 9px;">
+    <strong>Key Analytical Findings:</strong>
+    (1) On returning users, the tuned Hybrid lifts NDCG@10 by <strong>+9.7%</strong> over the strongest single model (Implicit ALS: <code>0.3621 &rarr; 0.3973</code>) and reduces RMSE to <code>0.8545</code>.
+    (2) In the Warm stage (5 ratings), CF (<code>0.1362</code>) and MF (<code>0.1369</code>) underperform Popularity (<code>0.1782</code>) due to sparse history, whereas the tuned Hybrid blends Demographic + Knowledge + MF fold-in to reach <code>0.1860</code>.
+    (3) In the Cold stage (0 ratings), the tuned Hybrid reaches <code>0.1761</code> NDCG@10 with <strong>3.5&times; higher catalogue coverage</strong> (<code>5.20%</code> vs. <code>1.47%</code>).
+    (4) Enriching TF-IDF with TMDB overviews, directors, cast, and keywords nearly doubled Content-Based NDCG@10 (<code>0.018 &rarr; 0.030</code>).
+  </div>
+
+  <!-- ========================= SECTION 7 ========================= -->
+  <div class="keep-together page-break">
+    <h2 class="sec-title">7. Docker Containerization &amp; Ubuntu Linux Deployment</h2>
+    <p>
+      To guarantee portable, one-command cloud deployment with zero dependency drift, CineMatch is packaged using Dockerfiles and Docker Compose and deployed onto an <strong>Ubuntu 24.04.5 LTS</strong> virtual machine.
+    </p>
+
+    <div class="grid-2">
+      <div class="card" style="padding:7px 9px; font-size:8.6pt;">
+        <div class="card-title">Dockerfiles &amp; Compose Design</div>
+        <ul>
+          <li><code>backend/Dockerfile</code>: <code>python:3.13-slim</code>; installs <code>requirements.txt</code>, creates non-root user <code>cinematch</code> (UID <code>1000</code>) owning <code>/data</code>, exposes <code>8000</code>, runs <code>HEALTHCHECK</code> on <code>/api/health</code>.</li>
+          <li><code>frontend/Dockerfile</code>: Multi-stage build — Stage 1 (<code>node:22-alpine</code>) builds <code>dist/</code>; Stage 2 (<code>nginx:1.27-alpine</code>) serves static files + proxies <code>/api/</code> on port <code>80</code>.</li>
+          <li><code>docker-compose.yml</code>: Orchestrates <code>db</code> (<code>postgres:16-alpine</code>), <code>trainer</code> (one-shot), <code>backend</code>, and <code>web</code> using healthcheck gates and volumes <code>cinematch_pgdata</code> + <code>cinematch_modeldata</code>.</li>
+        </ul>
+      </div>
+      <div class="card" style="padding:7px 9px; font-size:8.6pt;">
+        <div class="card-title">Ubuntu 24.04.5 LTS Server Specs</div>
+        <ul>
+          <li><strong>Hypervisor &amp; VM:</strong> Oracle VirtualBox 7.2.22 · <code>CineMatch-Ubuntu</code> (<code>cinematch-ubuntu</code>).</li>
+          <li><strong>Guest OS:</strong> Ubuntu 24.04.5 LTS (Kernel <code>6.8.0-147-generic</code>), initialized via <code>cloud-init</code>.</li>
+          <li><strong>Compute &amp; Disk:</strong> 4 vCPUs, 4,096 MB RAM, 30 GB dynamic VDI disk.</li>
+          <li><strong>Networking:</strong> Dual NICs — <code>enp0s3</code> (NAT + SSH <code>2222&rarr;22</code>) for internet pulls, and <code>enp0s8</code> (Host-Only) with static IP <code>192.168.56.10/24</code> for offline demo access.</li>
+          <li><strong>Security:</strong> UFW firewall enabled allowing only <code>22/tcp</code> (SSH) and <code>80/tcp</code> (HTTP).</li>
+        </ul>
+      </div>
+    </div>
+
+    <h3 class="sub-title">7.1 Step-by-Step Build, Configuration &amp; Deployment Commands</h3>
+<pre># 1. Install Docker Engine, Docker Compose plugin, and configure UFW on Ubuntu 24.04
+sudo apt-get update -y &amp;&amp; sudo apt-get install -y ca-certificates curl git ufw unzip
+curl -fsSL https://get.docker.com | sudo sh
+sudo usermod -aG docker ubuntu
+sudo ufw allow 22/tcp &amp;&amp; sudo ufw allow 80/tcp &amp;&amp; sudo ufw --force enable
+
+# 2. Extract project on the server (/home/ubuntu/cinematch) and generate .env secrets
+cd /home/ubuntu/cinematch &amp;&amp; cp .env.example .env
+sed -i "s/^POSTGRES_PASSWORD=.*/POSTGRES_PASSWORD=$(openssl rand -hex 16)/" .env
+sed -i "s/^JWT_SECRET=.*/JWT_SECRET=$(openssl rand -hex 32)/" .env
+
+# 3. Build images, seed modeldata volume (raw + artifacts), and launch Docker Compose stack
+docker compose build
+docker volume create cinematch_modeldata
+docker run --rm -v cinematch_modeldata:/data -v /home/ubuntu/cinematch/backend/data:/src_raw:ro \
+  -v /home/ubuntu/cinematch/backend/artifacts:/src_art:ro alpine sh -c \
+  'mkdir -p /data/raw /data/artifacts &amp;&amp; cp -r /src_raw/. /data/raw/ &amp;&amp; cp -r /src_art/. /data/artifacts/ &amp;&amp; chown -R 1000:1000 /data'
+docker compose up -d</pre>
+
+    <div class="callout callout-warn" style="font-size:8.3pt; padding:6px 9px;">
+      <strong>Deployment Troubleshooting &amp; Fix:</strong> Initially, <code>cinematch-web-1</code> reported <code>unhealthy</code> despite serving HTTP 200 externally. <code>docker inspect</code> logs revealed BusyBox <code>wget http://localhost/</code> failed with <code>Connection refused</code> because Alpine resolved <code>localhost</code> to IPv6 (<code>::1</code>) while Nginx listened on IPv4 (<code>listen 80;</code>). Changing <code>HEALTHCHECK</code> in <code>frontend/Dockerfile</code> to <code>http://127.0.0.1/</code> brought all containers to <code>healthy</code>.
+    </div>
+
+    <h3 class="sub-title">7.2 Live Ubuntu Server Verification Output (Verbatim)</h3>
+<pre>cinematch-ubuntu | Ubuntu 24.04.5 LTS | Kernel: 6.8.0-147-generic | enp0s8: 192.168.56.10/24
+Docker version 29.10.2, build 57d3ebd | Docker Compose version v5.8.1 | UFW Status: active (22/tcp, 80/tcp ALLOW)
+
+NAME                  IMAGE               COMMAND                  SERVICE   STATUS                      PORTS
+cinematch-backend-1   cinematch-backend   "uvicorn app.main:ap..." backend   Up 41 minutes (healthy)     8000/tcp
+cinematch-db-1        postgres:16-alpine  "docker-entrypoint.s..." db        Up 41 minutes (healthy)     5432/tcp
+cinematch-trainer-1   cinematch-trainer   "python -m recsys.tr..." trainer   Exited (0) 27 minutes ago
+cinematch-web-1       cinematch-web       "/docker-entrypoint...." web       Up 26 minutes (healthy)     0.0.0.0:80-&gt;80/tcp</pre>
+  </div>
+
+  <!-- ========================= SECTION 8 ========================= -->
+  <h2 class="sec-title page-break">8. Live Deployed Application Screenshots (http://192.168.56.10/)</h2>
+  <p>
+    Captured directly from the live containerized deployment running inside Ubuntu at <code>http://192.168.56.10/</code> using the seeded <code>demo</code> account (40 ratings, Hot stage).
+  </p>
+
+  <div class="figure">
+    <img class="shot" src="screenshots/01_home.png" alt="CineMatch Home Page on Ubuntu Server" />
+    <div class="figcaption">Figure 4: Home page at http://192.168.56.10/ showing Stage Banner (Hot stage weights), Top Picks (Hybrid), and Family-Friendly row.</div>
+  </div>
+
+  <div class="figure">
+    <img class="shot" src="screenshots/02_lab.png" alt="CineMatch Approach Lab Page" />
+    <div class="figcaption">Figure 5: Approach Lab (/lab) displaying Hybrid alongside individual approaches with colour-coded contribution bars.</div>
+  </div>
+
+  <div class="figure page-break">
+    <img class="shot" src="screenshots/03_wizard.png" alt="CineMatch Movie Night Wizard" />
+    <div class="figcaption">Figure 6: Knowledge-Based Movie Night Wizard (/wizard) filtering by mood ("feel-good"), genres, release era, rating, and runtime.</div>
+  </div>
+
+  <div class="figure">
+    <img class="shot" src="screenshots/04_movie_detail.png" alt="CineMatch Movie Detail Page" />
+    <div class="figcaption">Figure 7: Movie Detail (/movie/2571 — The Matrix) showing TMDB metadata, MF predicted star rating (4.8), and Content-Based "More like this".</div>
+  </div>
+
+  <div class="figure page-break">
+    <img class="shot" src="screenshots/05_evaluation.png" alt="CineMatch Offline Evaluation Page" />
+    <div class="figcaption">Figure 8: In-app Evaluation page (/evaluation) reporting RMSE/MAE and Top-10 ranking metrics on MovieLens 1M.</div>
+  </div>
+
+  <div class="figure">
+    <img class="shot" src="screenshots/06_swagger.png" alt="CineMatch FastAPI Swagger Docs" />
+    <div class="figcaption">Figure 9: Interactive FastAPI OpenAPI / Swagger documentation served via Nginx proxy at http://192.168.56.10/api/docs.</div>
+  </div>
+
+  <!-- ========================= SECTION 9 ========================= -->
+  <h2 class="sec-title page-break">9. Deliverables Summary, Source Structure &amp; Live Demo Guide</h2>
+  <table>
+    <thead>
+      <tr>
+        <th style="width:24%">Deliverable</th>
+        <th style="width:76%">Location &amp; Verification Details</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>1. PDF Report</strong></td>
+        <td><code>CineMatch_Final_Report.pdf</code> (editable source in <code>report/CineMatch_Final_Report.html</code> + <code>report/build_pdf.ps1</code>).</td>
+      </tr>
+      <tr>
+        <td><strong>2. Source Code</strong></td>
+        <td>Full recommender package (<code>backend/recsys/</code>), FastAPI backend (<code>backend/app/</code>), React frontend (<code>frontend/src/</code>), Dockerfiles, and <code>docker-compose.yml</code>.</td>
+      </tr>
+      <tr>
+        <td><strong>3. Live Deployed App</strong></td>
+        <td>Running on Ubuntu 24.04.5 LTS VM (<code>CineMatch-Ubuntu</code>) at <code>http://192.168.56.10/</code> and Swagger docs at <code>http://192.168.56.10/api/docs</code>.</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <div class="grid-2">
+    <div class="card">
+      <div class="card-title">Repository Source Tree <span class="tag">Project Layout</span></div>
+<pre style="margin:3px 0 0 0; font-size:7.4pt;">cinematch/
+├── docker-compose.yml        # db · trainer · backend · web
+├── .env.example              # DB, JWT, Demo &amp; Admin config
+├── backend/
+│   ├── Dockerfile            # python:3.13-slim + healthcheck
+│   ├── requirements.txt
+│   ├── recsys/               # Pure recommender package
+│   │   ├── models/           # demographic, knowledge, content,
+│   │   │                     # collaborative, mf
+│   │   ├── hybrid.py         # switching + z-score blending
+│   │   ├── engine.py         # catalogue + online fold-in
+│   │   ├── evaluate.py       # 80/20 split + weight tuning
+│   │   └── train.py          # CLI trainer entry point
+│   └── app/                  # FastAPI + SQLAlchemy + JWT
+└── frontend/
+    ├── Dockerfile            # Multi-stage node:22 &rarr; nginx:1.27
+    ├── nginx.conf            # SPA + /api reverse proxy
+    └── src/pages/            # 12 React pages</pre>
+    </div>
+
+    <div class="card">
+      <div class="card-title">10–15 Minute Live Demo Walkthrough <span class="tag">Viva Ready</span></div>
+      <ol style="font-size:8.6pt;">
+        <li><strong>Cloud &amp; Docker Proof (3 min):</strong> Run <code>ssh cinematch-vm</code> from PowerShell, then execute <code>cd ~/cinematch &amp;&amp; docker compose ps -a</code> and <code>sudo ufw status</code> to prove all containers are healthy inside Ubuntu 24.04.5 LTS.</li>
+        <li><strong>Returning User &amp; Approach Lab (4 min):</strong> Open <code>http://192.168.56.10/</code> and sign in as <code>demo</code> / <code>demo-pass-123</code> (40 ratings, Hot stage). Showcase personalized rows, <em>Family friendly</em>, <em>Approach Lab</em> contribution bars, and <em>Evaluation</em> metrics.</li>
+        <li><strong>New-User Cold Start (3 min):</strong> Register a fresh user with demographics + favourite genres to show the <em>Cold</em> stage (70% Demographic / 30% Knowledge), rate 1–5 movies in Onboarding, and demonstrate instant <em>Warm</em> personalization + <em>Movie Night Wizard</em> relaxation.</li>
+        <li><strong>New-Item Cold Start (2 min):</strong> Sign in as <code>admin</code> / <code>admin-demo-pass</code>, add a brand-new movie under <em>Add Movie</em>, and verify it immediately appears for matching users via Content + Knowledge + exploration boost with zero retraining.</li>
+      </ol>
+    </div>
+  </div>
+
+</body>
+</html>

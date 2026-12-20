@@ -1,0 +1,509 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>CineMatch — Complete Project &amp; Cloud Summary</title>
+  <style>
+    @page {
+      size: A4;
+      margin: 13mm 14mm 14mm 14mm;
+    }
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+    body {
+      font-family: 'Segoe UI', Tahoma, Arial, sans-serif;
+      color: #1e293b;
+      font-size: 10pt;
+      line-height: 1.48;
+      background: #ffffff;
+    }
+
+    /* Header Banner */
+    .hero {
+      background: linear-gradient(135deg, #0f172a, #1e293b);
+      color: #f8fafc;
+      padding: 18px 22px;
+      border-radius: 10px;
+      margin-bottom: 14px;
+      border-left: 6px solid #38bdf8;
+    }
+    .hero-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 6px;
+    }
+    .hero-tag {
+      font-size: 8.5pt;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+      color: #7dd3fc;
+    }
+    .hero-pill {
+      font-family: 'Consolas', 'Courier New', monospace;
+      font-size: 8.5pt;
+      font-weight: 700;
+      background: rgba(16, 185, 129, 0.18);
+      color: #6ee7b7;
+      border: 1px solid rgba(16, 185, 129, 0.5);
+      padding: 3px 10px;
+      border-radius: 999px;
+    }
+    .hero h1 {
+      font-size: 18pt;
+      font-weight: 800;
+      letter-spacing: -0.2px;
+      margin-bottom: 4px;
+    }
+    .hero p {
+      font-size: 9.5pt;
+      color: #cbd5e1;
+    }
+
+    h2 {
+      font-size: 12.2pt;
+      font-weight: 800;
+      color: #0f172a;
+      border-bottom: 2px solid #0284c7;
+      padding-bottom: 4px;
+      margin-top: 14px;
+      margin-bottom: 8px;
+      page-break-after: avoid;
+      break-after: avoid;
+    }
+    h3 {
+      font-size: 10.4pt;
+      font-weight: 700;
+      color: #0369a1;
+      margin-top: 10px;
+      margin-bottom: 5px;
+      page-break-after: avoid;
+      break-after: avoid;
+    }
+    p {
+      margin-bottom: 7px;
+    }
+    ul, ol {
+      margin-left: 18px;
+      margin-bottom: 8px;
+    }
+    li {
+      margin-bottom: 3px;
+    }
+    code {
+      font-family: 'Consolas', 'Courier New', monospace;
+      font-size: 8.8pt;
+      background: #f1f5f9;
+      color: #0f172a;
+      padding: 1px 5px;
+      border-radius: 4px;
+      border: 1px solid #e2e8f0;
+    }
+    pre {
+      font-family: 'Consolas', 'Courier New', monospace;
+      font-size: 8.4pt;
+      line-height: 1.42;
+      background: #0f172a;
+      color: #e2e8f0;
+      padding: 10px 12px;
+      border-radius: 7px;
+      margin: 6px 0 9px 0;
+      white-space: pre-wrap;
+      word-break: break-word;
+      page-break-inside: avoid;
+      break-inside: avoid;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 6px 0 10px 0;
+      font-size: 8.8pt;
+      page-break-inside: avoid;
+      break-inside: avoid;
+    }
+    th {
+      background: #0f172a;
+      color: #f8fafc;
+      text-align: left;
+      padding: 6px 8px;
+      font-weight: 700;
+    }
+    td {
+      padding: 5px 8px;
+      border-bottom: 1px solid #cbd5e1;
+      vertical-align: top;
+    }
+    tr:nth-child(even) td {
+      background: #f8fafc;
+    }
+
+    .callout {
+      border-left: 4px solid #f59e0b;
+      background: #fffbeb;
+      padding: 8px 12px;
+      border-radius: 0 6px 6px 0;
+      margin: 8px 0;
+      font-size: 9pt;
+      page-break-inside: avoid;
+      break-inside: avoid;
+    }
+    .callout strong {
+      color: #b45309;
+    }
+
+    .callout-info {
+      border-left-color: #0284c7;
+      background: #f0f9ff;
+    }
+    .callout-info strong {
+      color: #0369a1;
+    }
+
+    .two-col {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin: 6px 0 10px 0;
+      page-break-inside: avoid;
+      break-inside: avoid;
+    }
+    .mini-card {
+      border: 1px solid #cbd5e1;
+      border-radius: 7px;
+      padding: 9px 11px;
+      background: #f8fafc;
+    }
+    .mini-card-title {
+      font-size: 9.2pt;
+      font-weight: 800;
+      color: #0f172a;
+      margin-bottom: 4px;
+    }
+    .mini-card ul {
+      margin-left: 15px;
+      margin-bottom: 0;
+      font-size: 8.6pt;
+    }
+
+    .figure-box {
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      padding: 6px;
+      background: #f8fafc;
+      margin: 5px 0 8px 0;
+      page-break-inside: avoid;
+      break-inside: avoid;
+      text-align: center;
+    }
+    .figure-box img {
+      width: auto;
+      max-width: 100%;
+      max-height: 90mm;
+      height: auto;
+      display: block;
+      margin: 0 auto;
+      border-radius: 6px;
+    }
+    .figure-cap {
+      font-size: 8pt;
+      color: #475569;
+      text-align: center;
+      margin-top: 4px;
+      font-weight: 600;
+    }
+    .compact-table {
+      font-size: 8.2pt;
+      margin: 4px 0 7px 0;
+    }
+    .compact-table th, .compact-table td {
+      padding: 4px 6px;
+    }
+
+    .section-block {
+      page-break-inside: avoid;
+      break-inside: avoid;
+    }
+    .page-break {
+      page-break-before: always;
+      break-before: page;
+    }
+  </style>
+</head>
+<body>
+
+  <header class="hero">
+    <div class="hero-top">
+      <span class="hero-tag">Master Project, Cloud &amp; Operations Record</span>
+      <span class="hero-pill">Live Server: http://192.168.56.10/</span>
+    </div>
+    <h1>CineMatch — Complete Project, Cloud Deployment &amp; Demo Summary</h1>
+    <p>Comprehensive end-to-end record of workspace setup, Hybrid Recommendation System, Ubuntu 24.04.5 LTS VM provisioning, Docker containerization, verified diagnostics/fixes, command cheat sheet, and submission deliverables.</p>
+  </header>
+
+  <section class="section-block">
+    <h2>1. Executive Overview &amp; Quick Access</h2>
+    <p>CineMatch is deployed as a four-service containerized web platform managed by Docker Compose inside a local Ubuntu 24.04.5 LTS Server virtual machine (VirtualBox 7.2.22), accessible reliably offline via a dedicated static Host-Only IP address.</p>
+    <table>
+      <thead>
+        <tr>
+          <th style="width: 28%;">Resource / Access Item</th>
+          <th style="width: 34%;">Verified Value</th>
+          <th style="width: 38%;">Purpose / Notes</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Live Web Application</strong></td>
+          <td><code>http://192.168.56.10/</code></td>
+          <td>Nginx reverse proxy + production React SPA</td>
+        </tr>
+        <tr>
+          <td><strong>Interactive API Docs (Swagger)</strong></td>
+          <td><code>http://192.168.56.10/api/docs</code></td>
+          <td>Proxied via Nginx <code>/api/*</code> to FastAPI backend</td>
+        </tr>
+        <tr>
+          <td><strong>Demo User Account</strong></td>
+          <td><code>demo</code> / <code>demo-pass-123</code></td>
+          <td>Returning user (hot stage, 40 seeded ratings)</td>
+        </tr>
+        <tr>
+          <td><strong>Admin Account</strong></td>
+          <td><code>admin</code> / <code>admin-demo-pass</code></td>
+          <td>Admin tools (add movies / test item cold start)</td>
+        </tr>
+        <tr>
+          <td><strong>Passwordless SSH (PowerShell)</strong></td>
+          <td><code>ssh cinematch-vm</code></td>
+          <td>ED25519 key <code>~/.ssh/cinematch_vm_ed25519</code></td>
+        </tr>
+        <tr>
+          <td><strong>Ubuntu Console Login (VM)</strong></td>
+          <td><code>ubuntu</code> / <code>ubuntu123</code></td>
+          <td>Direct VirtualBox black-screen server login</td>
+        </tr>
+        <tr>
+          <td><strong>Server Deployment Path</strong></td>
+          <td><code>/home/ubuntu/cinematch</code></td>
+          <td>Hosts <code>docker-compose.yml</code> and generated <code>.env</code></td>
+        </tr>
+        <tr>
+          <td><strong>Windows Workspace Path</strong></td>
+          <td><code>C:\Users\korayem\Cursor_Project\Recommendation and Cloud Final Project</code></td>
+          <td>Full codebase, final report PDF, and run guides</td>
+        </tr>
+        <tr>
+          <td><strong>VirtualBox VM Storage Path</strong></td>
+          <td><code>D:\VirtualBox VMs\CineMatch-Ubuntu</code></td>
+          <td><code>CineMatch-Ubuntu.vbox</code>, <code>cinematch-disk.vdi</code>, <code>cidata.iso</code></td>
+        </tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section class="section-block">
+    <h2>2. Phase 1 — Workspace Setup &amp; Application Architecture</h2>
+    <div class="two-col">
+      <div class="mini-card">
+        <div class="mini-card-title">Recommendation Engine &amp; Catalogue</div>
+        <ul>
+          <li>Extracted archive to <code>Recommendation and Cloud Final Project</code>; verified <code>.env</code> and Python 3.13 <code>.venv</code>.</li>
+          <li>Dataset combines MovieLens 1M with expanded <code>4,484</code>-movie catalogue (TMDB posters/overviews, post-2000 titles, Egyptian cinema).</li>
+          <li>Implements all <strong>5 recommender models</strong>: Demographic, Knowledge-Based (Wizard), Content-Based, Collaborative Filtering, and Matrix Factorization (SVD).</li>
+          <li>Hybrid strategy blends scores and resolves both user and item cold start.</li>
+        </ul>
+      </div>
+      <div class="mini-card">
+        <div class="mini-card-title">Ubuntu 24.04.5 LTS VM (VirtualBox 7.2.22)</div>
+        <ul>
+          <li><strong>VM:</strong> <code>CineMatch-Ubuntu</code> (4 GB RAM, 4 vCPUs, 30 GB dynamic VDI).</li>
+          <li><strong>Automated Init:</strong> <code>cidata.iso</code> (<code>cloud-init</code> <code>meta-data</code>, <code>user-data</code>, Netplan v2, root disk auto-expanded via <code>growpart</code>).</li>
+          <li><strong>NIC 1 (NAT):</strong> <code>10.0.2.15/24</code> + SSH forward <code>127.0.0.1:2222 &rarr; 22</code> for outbound internet.</li>
+          <li><strong>NIC 2 (Host-Only):</strong> Static server IP <code>192.168.56.10/24</code> for offline demo access.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="section-block">
+    <h2>3. Phase 2 &amp; 3 — Docker Containerization &amp; Ubuntu Cloud Deployment</h2>
+    <p>Inside the Ubuntu Server VM, official Docker Engine (<code>29.10.2</code>), Docker Compose (<code>v5.8.1</code>), and UFW firewall rules were installed, followed by secret generation and multi-container deployment:</p>
+<pre>sudo apt-get update -y &amp;&amp; sudo apt-get install -y ca-certificates curl git ufw unzip
+curl -fsSL https://get.docker.com | sudo sh &amp;&amp; sudo usermod -aG docker ubuntu
+sudo ufw allow 22/tcp &amp;&amp; sudo ufw allow 80/tcp &amp;&amp; sudo ufw --force enable
+# Random runtime secrets generated via openssl rand -hex into /home/ubuntu/cinematch/.env</pre>
+    <table>
+      <thead>
+        <tr>
+          <th style="width: 14%;">Service</th>
+          <th style="width: 24%;">Image / Stack</th>
+          <th style="width: 34%;">Responsibility &amp; Startup Rule</th>
+          <th style="width: 28%;">Verified State &amp; Persistence</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><code>db</code></td>
+          <td><code>postgres:16-alpine</code></td>
+          <td>Relational DB on internal port <code>5432</code>; healthcheck <code>pg_isready</code>; <code>restart: unless-stopped</code></td>
+          <td><code>Up (healthy)</code> — Volume <code>cinematch_pgdata</code></td>
+        </tr>
+        <tr>
+          <td><code>trainer</code></td>
+          <td><code>./backend</code> (<code>python:3.13-slim</code>)</td>
+          <td>One-shot job (<code>python -m recsys.train</code>); waits for <code>db</code> healthy; <code>restart: "no"</code></td>
+          <td><code>Exited (0)</code> — Volume <code>cinematch_modeldata</code></td>
+        </tr>
+        <tr>
+          <td><code>backend</code></td>
+          <td><code>./backend</code> (<code>python:3.13-slim</code>)</td>
+          <td>FastAPI + Uvicorn on internal port <code>8000</code>; loads <code>model.joblib</code>; waits for <code>db</code> + <code>trainer</code></td>
+          <td><code>Up (healthy)</code> — <code>/api/health</code> HTTP 200</td>
+        </tr>
+        <tr>
+          <td><code>web</code></td>
+          <td><code>node:22-alpine</code> &rarr; <code>nginx:1.27-alpine</code></td>
+          <td>Multi-stage Vite build; serves React SPA on host port <code>80</code> &amp; proxies <code>/api/</code> to backend</td>
+          <td><code>Up (healthy)</code> — Public port <code>0.0.0.0:80</code></td>
+        </tr>
+      </tbody>
+    </table>
+    <div class="callout">
+      <strong>Container Lifecycle &amp; Data Persistence:</strong> Stopping containers with <code>docker compose down</code> takes the web app offline without erasing users, ratings, added movies, or trained ML artifacts because they live in named volumes (<code>cinematch_pgdata</code> and <code>cinematch_modeldata</code>). Never run <code>docker compose down -v</code> unless you want to delete all stored data.
+    </div>
+  </section>
+
+  <section class="section-block">
+    <h2>4. Phase 4 — Real Issues Diagnosed &amp; Fixed</h2>
+    <table>
+      <thead>
+        <tr>
+          <th style="width: 5%;">#</th>
+          <th style="width: 27%;">Symptom Observed</th>
+          <th style="width: 34%;">Root Cause Identified</th>
+          <th style="width: 34%;">Resolution Applied &amp; Verified</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>1</strong></td>
+          <td><code>web</code> container stayed <code>unhealthy</code> despite serving HTTP 200</td>
+          <td>Alpine BusyBox <code>wget http://localhost/</code> resolved to IPv6 <code>::1</code> while Nginx listened on IPv4 <code>listen 80;</code></td>
+          <td>Changed <code>HEALTHCHECK</code> in <code>frontend/Dockerfile</code> to <code>http://127.0.0.1/</code>; all running services became <code>healthy</code></td>
+        </tr>
+        <tr>
+          <td><strong>2</strong></td>
+          <td>Web login returned <code>502</code> immediately after booting the VM</td>
+          <td><code>web</code> starts in ~1s while <code>backend</code> takes ~15–25s after boot to load <code>model.joblib</code> into memory</td>
+          <td>Verified via container logs; waiting 20–30s after VM boot restores login (HTTP 200 + JWT verified for <code>demo</code>)</td>
+        </tr>
+        <tr>
+          <td><strong>3</strong></td>
+          <td>Double-clicking or pressing <code>Show</code> in VirtualBox Manager opened no visible window</td>
+          <td><code>VBoxSVC.exe</code> had bound to a hidden background desktop session (<code>WinSta0\exebox-...</code>) instead of <code>WinSta0\Default</code></td>
+          <td>Gracefully powered off VM via <code>sudo poweroff</code>, cleared background <code>VirtualBox</code>/<code>VBoxSVC</code> processes cleanly, restoring visible GUI</td>
+        </tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section class="section-block">
+    <h2>5. Copy-Ready Command Reference</h2>
+    <div class="two-col">
+      <div class="mini-card">
+        <div class="mini-card-title">Method A — Windows PowerShell (SSH)</div>
+<pre>ssh cinematch-vm
+cd cinematch
+docker compose ps -a
+docker compose logs --tail=30 backend
+docker compose down
+docker compose up -d
+exit</pre>
+      </div>
+      <div class="mini-card">
+        <div class="mini-card-title">Method B — Inside VirtualBox Console</div>
+<pre># Open VirtualBox &rarr; CineMatch-Ubuntu &rarr; Start
+# Press Enter, login: ubuntu / ubuntu123
+cd cinematch
+docker compose ps -a    # or: docker ps -a
+ip -4 addr
+sudo ufw status
+# Press Right Ctrl to release mouse cursor</pre>
+      </div>
+    </div>
+    <div class="callout callout-info">
+      <strong>Optional Live Retrain Inside Ubuntu:</strong> Run <code>cd ~/cinematch</code>, then <code>docker compose run --rm trainer python -m recsys.train --retrain</code>, followed by <code>docker compose restart backend</code> to incorporate new ratings submitted through the live web interface.
+    </div>
+  </section>
+
+  <div class="page-break"></div>
+
+  <section class="section-block">
+    <h2>6. Visual Quick Run &amp; Demo Poster (PowerShell &amp; Ubuntu Console)</h2>
+    <p>The high-resolution cheat-sheet poster below (saved separately as <code>CineMatch_Run_Guide.png</code>) summarizes both ways to operate and demonstrate the Ubuntu server during the project defense:</p>
+    <div class="figure-box">
+      <img src="file:///C:/Users/korayem/Cursor_Project/Recommendation%20and%20Cloud%20Final%20Project/CineMatch_Run_Guide.png" alt="CineMatch Quick Run &amp; Demo Guide Poster" />
+      <div class="figure-cap">Figure 1 — Bilingual Visual Quick-Start &amp; Command Reference Poster (PowerShell SSH + Direct VirtualBox Ubuntu Console).</div>
+    </div>
+  </section>
+
+  <section class="section-block">
+    <h2>7. Complete Project Deliverables Index &amp; Pre-Submission Checklist</h2>
+    <table class="compact-table">
+      <thead>
+        <tr>
+          <th style="width: 34%;">File Name / Relative Path</th>
+          <th style="width: 18%;">Format</th>
+          <th style="width: 48%;">Contents &amp; Role</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><code>CineMatch_Final_Report.pdf</code></td>
+          <td>PDF (10 A4 pages)</td>
+          <td>Main academic submission report: dataset, architecture, 5 models, hybrid &amp; cold start, offline metrics, Docker/Ubuntu logs, 6 live screenshots, demo script</td>
+        </tr>
+        <tr>
+          <td><code>report\CineMatch_Final_Report.html</code></td>
+          <td>HTML Source</td>
+          <td>Editable report source containing <code>[Student 1 Full Name]</code>..<code>[Student 8 Full Name]</code> and <code>[ID 1]</code>..<code>[ID 8]</code> cover placeholders</td>
+        </tr>
+        <tr>
+          <td><code>report\build_pdf.ps1</code></td>
+          <td>PowerShell Script</td>
+          <td>Rebuilds <code>CineMatch_Final_Report.pdf</code> automatically using Chrome/Edge headless</td>
+        </tr>
+        <tr>
+          <td><code>report\screenshots\01_home.png</code> .. <code>06_swagger.png</code></td>
+          <td>6 PNG Files</td>
+          <td>Live authenticated screenshots captured directly from <code>http://192.168.56.10/</code></td>
+        </tr>
+        <tr>
+          <td><code>CLOUD_DEPLOYMENT.md</code></td>
+          <td>Markdown</td>
+          <td>Detailed cloud/Docker architecture, VM provisioning steps, verification tables, and viva Q&amp;A</td>
+        </tr>
+        <tr>
+          <td><code>CineMatch_Run_Guide.png</code></td>
+          <td>PNG Poster (2x HiDPI)</td>
+          <td>Quick visual run guide for PowerShell SSH, Ubuntu console commands, credentials, and volume safety</td>
+        </tr>
+        <tr>
+          <td><code>PROJECT_COMPLETE_SUMMARY.md</code> &amp; <code>.pdf</code></td>
+          <td>Markdown + PDF</td>
+          <td>This complete master summary file consolidating every step, fix, command, and deliverable</td>
+        </tr>
+      </tbody>
+    </table>
+    <ol>
+      <li>Fill in the 8 student names and IDs inside <code>report\CineMatch_Final_Report.html</code> and run <code>powershell -ExecutionPolicy Bypass -File .\report\build_pdf.ps1</code> to regenerate <code>CineMatch_Final_Report.pdf</code>.</li>
+      <li>For the live demo, start <code>CineMatch-Ubuntu</code> in VirtualBox, wait 20–30 seconds, open <code>http://192.168.56.10/</code> in Chrome, and connect via <code>ssh cinematch-vm</code> in PowerShell.</li>
+    </ol>
+  </section>
+
+</body>
+</html>

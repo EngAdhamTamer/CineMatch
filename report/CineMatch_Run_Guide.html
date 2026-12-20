@@ -1,0 +1,749 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=1600, initial-scale=1.0" />
+  <title>CineMatch — Quick Run &amp; Demo Guide</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+    html, body {
+      width: 1600px;
+      height: 1080px;
+      overflow: hidden;
+      background: #0b1120;
+      color: #e2e8f0;
+      font-family: 'Segoe UI', Tahoma, Arial, sans-serif;
+    }
+    .canvas {
+      width: 1600px;
+      height: 1080px;
+      padding: 22px 30px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      background:
+        radial-gradient(circle at 12% 8%, rgba(56, 189, 248, 0.10), transparent 36%),
+        radial-gradient(circle at 88% 12%, rgba(249, 115, 22, 0.09), transparent 38%),
+        radial-gradient(circle at 50% 95%, rgba(16, 185, 129, 0.08), transparent 45%),
+        #0b1120;
+    }
+
+    /* Header */
+    .header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 14px 22px;
+      border-radius: 14px;
+      background: linear-gradient(135deg, rgba(30, 41, 59, 0.92), rgba(15, 23, 42, 0.96));
+      border: 1px solid rgba(148, 163, 184, 0.22);
+    }
+    .header-left {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+    .brand-icon {
+      width: 46px;
+      height: 46px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, #38bdf8, #6366f1);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 20px;
+      color: #0b1120;
+      letter-spacing: -0.5px;
+    }
+    .header-title {
+      font-size: 26px;
+      font-weight: 800;
+      color: #f8fafc;
+      letter-spacing: -0.3px;
+    }
+    .header-sub {
+      font-size: 16px;
+      color: #94a3b8;
+      margin-top: 2px;
+    }
+    .header-right {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .live-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      padding: 9px 16px;
+      border-radius: 999px;
+      background: rgba(16, 185, 129, 0.14);
+      border: 1px solid rgba(16, 185, 129, 0.45);
+      color: #6ee7b7;
+      font-family: 'Consolas', 'Courier New', monospace;
+      font-size: 16px;
+      font-weight: 700;
+    }
+    .live-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: #10b981;
+      box-shadow: 0 0 10px #10b981;
+    }
+
+    /* Step 1 Strip */
+    .step1-strip {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 13px 22px;
+      border-radius: 14px;
+      background: linear-gradient(90deg, rgba(14, 116, 144, 0.24), rgba(30, 41, 59, 0.85));
+      border: 1px solid rgba(56, 189, 248, 0.35);
+    }
+    .step1-left {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+    .step-badge {
+      padding: 6px 14px;
+      border-radius: 8px;
+      background: #38bdf8;
+      color: #0b1120;
+      font-weight: 800;
+      font-size: 15px;
+      letter-spacing: 0.4px;
+      white-space: nowrap;
+    }
+    .step1-flow {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: nowrap;
+    }
+    .flow-chip {
+      padding: 6px 12px;
+      border-radius: 8px;
+      background: rgba(15, 23, 42, 0.85);
+      border: 1px solid rgba(148, 163, 184, 0.25);
+      color: #f1f5f9;
+      font-size: 15px;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+    .flow-chip code {
+      font-family: 'Consolas', 'Courier New', monospace;
+      color: #7dd3fc;
+      font-weight: 700;
+    }
+    .flow-arrow {
+      color: #38bdf8;
+      font-weight: 800;
+      font-size: 18px;
+    }
+    .step1-right {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .meta-badge {
+      padding: 6px 13px;
+      border-radius: 8px;
+      background: rgba(15, 23, 42, 0.9);
+      border: 1px solid rgba(148, 163, 184, 0.3);
+      font-size: 14px;
+      font-weight: 700;
+      color: #e2e8f0;
+      white-space: nowrap;
+    }
+    .meta-badge code {
+      font-family: 'Consolas', 'Courier New', monospace;
+      color: #fde047;
+    }
+
+    /* Middle 2-Column Grid */
+    .mid-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+      flex: 1;
+      min-height: 0;
+    }
+    .term-card {
+      border-radius: 14px;
+      background: rgba(15, 23, 42, 0.92);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+    .card-ps {
+      border: 1px solid rgba(59, 130, 246, 0.45);
+      box-shadow: 0 10px 25px rgba(2, 6, 23, 0.45);
+    }
+    .card-ubuntu {
+      border: 1px solid rgba(249, 115, 22, 0.45);
+      box-shadow: 0 10px 25px rgba(2, 6, 23, 0.45);
+    }
+    .term-header {
+      padding: 13px 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid rgba(148, 163, 184, 0.16);
+    }
+    .card-ps .term-header {
+      background: linear-gradient(90deg, rgba(37, 99, 235, 0.28), rgba(30, 41, 59, 0.7));
+    }
+    .card-ubuntu .term-header {
+      background: linear-gradient(90deg, rgba(234, 88, 12, 0.28), rgba(30, 41, 59, 0.7));
+    }
+    .term-title-group {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .term-dots {
+      display: flex;
+      gap: 6px;
+    }
+    .dot { width: 10px; height: 10px; border-radius: 50%; }
+    .dot-r { background: #ef4444; }
+    .dot-y { background: #f59e0b; }
+    .dot-g { background: #10b981; }
+    .term-title {
+      font-size: 18px;
+      font-weight: 800;
+      color: #f8fafc;
+    }
+    .term-tag {
+      padding: 4px 11px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 700;
+    }
+    .card-ps .term-tag {
+      background: rgba(59, 130, 246, 0.2);
+      border: 1px solid rgba(96, 165, 250, 0.45);
+      color: #93c5fd;
+    }
+    .card-ubuntu .term-tag {
+      background: rgba(249, 115, 22, 0.2);
+      border: 1px solid rgba(251, 146, 60, 0.45);
+      color: #fdba74;
+    }
+
+    .cmd-list {
+      padding: 14px 18px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 10px;
+      flex: 1;
+    }
+    .cmd-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      padding: 10px 14px;
+      border-radius: 10px;
+      background: rgba(30, 41, 59, 0.62);
+      border: 1px solid rgba(148, 163, 184, 0.14);
+    }
+    .cmd-left {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      min-width: 0;
+      flex: 1;
+    }
+    .num-pill {
+      width: 26px;
+      height: 26px;
+      border-radius: 7px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 14px;
+      font-weight: 800;
+      flex-shrink: 0;
+    }
+    .card-ps .num-pill {
+      background: rgba(59, 130, 246, 0.25);
+      color: #93c5fd;
+      border: 1px solid rgba(96, 165, 250, 0.4);
+    }
+    .card-ubuntu .num-pill {
+      background: rgba(249, 115, 22, 0.25);
+      color: #fdba74;
+      border: 1px solid rgba(251, 146, 60, 0.4);
+    }
+    .cmd-box {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+    .cmd-pill {
+      font-family: 'Consolas', 'Courier New', monospace;
+      font-size: 14.5px;
+      font-weight: 700;
+      padding: 5px 10px;
+      border-radius: 7px;
+      background: #020617;
+      border: 1px solid rgba(148, 163, 184, 0.25);
+      color: #7dd3fc;
+      white-space: nowrap;
+    }
+    .card-ubuntu .cmd-pill {
+      color: #fed7aa;
+    }
+    .cmd-alt {
+      font-size: 12.5px;
+      color: #94a3b8;
+    }
+    .cmd-label-ar {
+      font-size: 15px;
+      font-weight: 700;
+      color: #e2e8f0;
+      text-align: right;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    /* Bottom 2-Column Grid */
+    .bot-grid {
+      display: grid;
+      grid-template-columns: 0.92fr 1.08fr;
+      gap: 16px;
+      height: 256px;
+    }
+    .bot-card {
+      border-radius: 14px;
+      background: rgba(15, 23, 42, 0.92);
+      padding: 14px 18px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .card-emerald {
+      border: 1px solid rgba(16, 185, 129, 0.42);
+    }
+    .card-purple {
+      border: 1px solid rgba(168, 85, 247, 0.42);
+    }
+    .bot-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-bottom: 9px;
+      border-bottom: 1px solid rgba(148, 163, 184, 0.16);
+    }
+    .bot-title {
+      font-size: 17px;
+      font-weight: 800;
+      color: #f8fafc;
+    }
+    .bot-sub-ar {
+      font-size: 14px;
+      font-weight: 700;
+      color: #94a3b8;
+    }
+
+    .cred-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-top: 8px;
+      flex: 1;
+    }
+    .cred-item {
+      padding: 10px 13px;
+      border-radius: 10px;
+      background: rgba(30, 41, 59, 0.62);
+      border: 1px solid rgba(16, 185, 129, 0.22);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 4px;
+    }
+    .cred-label {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 12.5px;
+      color: #94a3b8;
+      font-weight: 700;
+    }
+    .cred-val {
+      font-family: 'Consolas', 'Courier New', monospace;
+      font-size: 15px;
+      font-weight: 700;
+      color: #6ee7b7;
+    }
+
+    .container-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 9px;
+      margin-top: 8px;
+    }
+    .c-badge {
+      padding: 9px 12px;
+      border-radius: 9px;
+      background: rgba(30, 41, 59, 0.65);
+      border: 1px solid rgba(168, 85, 247, 0.25);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .c-name {
+      font-family: 'Consolas', 'Courier New', monospace;
+      font-size: 14px;
+      font-weight: 800;
+      color: #d8b4fe;
+    }
+    .c-role {
+      font-size: 12.5px;
+      color: #cbd5e1;
+      font-weight: 600;
+    }
+    .c-state {
+      font-family: 'Consolas', 'Courier New', monospace;
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 999px;
+      background: rgba(16, 185, 129, 0.16);
+      color: #6ee7b7;
+      border: 1px solid rgba(16, 185, 129, 0.35);
+      white-space: nowrap;
+    }
+    .c-state-exit {
+      background: rgba(56, 189, 248, 0.16);
+      color: #7dd3fc;
+      border-color: rgba(56, 189, 248, 0.35);
+    }
+
+    .warn-strip {
+      margin-top: 8px;
+      padding: 8px 13px;
+      border-radius: 9px;
+      background: rgba(245, 158, 11, 0.12);
+      border: 1px solid rgba(245, 158, 11, 0.42);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      font-size: 12.5px;
+      color: #fde68a;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+    .warn-strip code {
+      font-family: 'Consolas', 'Courier New', monospace;
+      background: rgba(2, 6, 23, 0.75);
+      padding: 2px 6px;
+      border-radius: 5px;
+      color: #fbbf24;
+      white-space: nowrap;
+      font-size: 12px;
+    }
+    .warn-danger {
+      color: #fca5a5 !important;
+      border: 1px solid rgba(239, 68, 68, 0.45);
+    }
+  </style>
+</head>
+<body>
+  <div class="canvas">
+    <!-- Header -->
+    <header class="header">
+      <div class="header-left">
+        <div class="brand-icon">CM</div>
+        <div>
+          <div class="header-title">CineMatch — Quick Run &amp; Demo Guide</div>
+          <div class="header-sub" dir="rtl">دليل التشغيل السريع في PowerShell وأوبونتو — العرض العملي والمناقشة</div>
+        </div>
+      </div>
+      <div class="header-right">
+        <div class="meta-badge" dir="ltr">VM: <code>CineMatch-Ubuntu</code> (Ubuntu 24.04 LTS)</div>
+        <div class="live-pill" dir="ltr">
+          <span class="live-dot"></span>
+          <span>http://192.168.56.10/</span>
+        </div>
+      </div>
+    </header>
+
+    <!-- Step 1 Strip -->
+    <section class="step1-strip">
+      <div class="step1-left">
+        <span class="step-badge" dir="ltr">STEP 1 · BOOT VM</span>
+        <div class="step1-flow" dir="ltr">
+          <span class="flow-chip">Open <code>Oracle VirtualBox</code></span>
+          <span class="flow-arrow">&rarr;</span>
+          <span class="flow-chip">Select <code>CineMatch-Ubuntu</code></span>
+          <span class="flow-arrow">&rarr;</span>
+          <span class="flow-chip">Click <code>Start</code></span>
+          <span class="flow-arrow">&rarr;</span>
+          <span class="flow-chip">Wait <code>20–30s</code> <span dir="rtl">(تحميل النماذج تلقائياً)</span></span>
+        </div>
+      </div>
+      <div class="step1-right">
+        <span class="meta-badge" dir="ltr">VM IP: <code>192.168.56.10</code></span>
+        <span class="meta-badge" dir="rtl"><code dir="ltr">Right Ctrl</code> = فك الماوس من النافذة</span>
+      </div>
+    </section>
+
+    <!-- Middle 2-Column Terminals -->
+    <section class="mid-grid">
+      <!-- Left: Windows PowerShell (SSH) -->
+      <div class="term-card card-ps">
+        <div class="term-header">
+          <div class="term-title-group">
+            <div class="term-dots">
+              <span class="dot dot-r"></span><span class="dot dot-y"></span><span class="dot dot-g"></span>
+            </div>
+            <div class="term-title">Method A: Windows PowerShell (SSH)</div>
+          </div>
+          <span class="term-tag" dir="rtl">الأسهل والأوضح للمناقشة</span>
+        </div>
+        <div class="cmd-list">
+          <div class="cmd-row">
+            <div class="cmd-left">
+              <span class="num-pill">1</span>
+              <div class="cmd-box">
+                <code class="cmd-pill" dir="ltr">ssh cinematch-vm</code>
+              </div>
+            </div>
+            <span class="cmd-label-ar" dir="rtl">الدخول إلى أوبونتو بدون كلمة سر</span>
+          </div>
+
+          <div class="cmd-row">
+            <div class="cmd-left">
+              <span class="num-pill">2</span>
+              <div class="cmd-box">
+                <code class="cmd-pill" dir="ltr">cd cinematch</code>
+              </div>
+            </div>
+            <span class="cmd-label-ar" dir="rtl">الدخول إلى مجلد المشروع</span>
+          </div>
+
+          <div class="cmd-row">
+            <div class="cmd-left">
+              <span class="num-pill">3</span>
+              <div class="cmd-box">
+                <code class="cmd-pill" dir="ltr">docker compose ps -a</code>
+              </div>
+            </div>
+            <span class="cmd-label-ar" dir="rtl">عرض حالة جميع الحاويات</span>
+          </div>
+
+          <div class="cmd-row">
+            <div class="cmd-left">
+              <span class="num-pill">4</span>
+              <div class="cmd-box">
+                <code class="cmd-pill" dir="ltr">docker compose down</code>
+                <code class="cmd-pill" dir="ltr">docker compose up -d</code>
+              </div>
+            </div>
+            <span class="cmd-label-ar" dir="rtl">إيقاف أو إعادة تشغيل المشروع</span>
+          </div>
+
+          <div class="cmd-row">
+            <div class="cmd-left">
+              <span class="num-pill">5</span>
+              <div class="cmd-box">
+                <code class="cmd-pill" dir="ltr">docker compose logs --tail=30 backend</code>
+              </div>
+            </div>
+            <span class="cmd-label-ar" dir="rtl">متابعة سجلات السيرفر الخلفي</span>
+          </div>
+
+          <div class="cmd-row">
+            <div class="cmd-left">
+              <span class="num-pill">6</span>
+              <div class="cmd-box">
+                <code class="cmd-pill" dir="ltr">exit</code>
+              </div>
+            </div>
+            <span class="cmd-label-ar" dir="rtl">الخروج من أوبونتو والرجوع لويندوز</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right: Inside Ubuntu VM Console -->
+      <div class="term-card card-ubuntu">
+        <div class="term-header">
+          <div class="term-title-group">
+            <div class="term-dots">
+              <span class="dot dot-r"></span><span class="dot dot-y"></span><span class="dot dot-g"></span>
+            </div>
+            <div class="term-title">Method B: Inside Ubuntu VM Console</div>
+          </div>
+          <span class="term-tag" dir="rtl">من الشاشة السوداء مباشرة</span>
+        </div>
+        <div class="cmd-list">
+          <div class="cmd-row">
+            <div class="cmd-left">
+              <span class="num-pill">1</span>
+              <div class="cmd-box">
+                <code class="cmd-pill" dir="ltr">VirtualBox &rarr; CineMatch-Ubuntu &rarr; Start</code>
+                <span class="cmd-alt" dir="rtl">اضغط جواها ودوس <code dir="ltr">Enter</code></span>
+              </div>
+            </div>
+            <span class="cmd-label-ar" dir="rtl">فتح شاشة الخادم السوداء</span>
+          </div>
+
+          <div class="cmd-row">
+            <div class="cmd-left">
+              <span class="num-pill">2</span>
+              <div class="cmd-box">
+                <code class="cmd-pill" dir="ltr">ubuntu</code>
+                <code class="cmd-pill" dir="ltr">ubuntu123</code>
+                <span class="cmd-alt" dir="rtl">(الكتابة مخفية)</span>
+              </div>
+            </div>
+            <span class="cmd-label-ar" dir="rtl">تسجيل الدخول داخل أوبونتو</span>
+          </div>
+
+          <div class="cmd-row">
+            <div class="cmd-left">
+              <span class="num-pill">3</span>
+              <div class="cmd-box">
+                <code class="cmd-pill" dir="ltr">cd cinematch</code>
+              </div>
+            </div>
+            <span class="cmd-label-ar" dir="rtl">الدخول إلى مجلد المشروع</span>
+          </div>
+
+          <div class="cmd-row">
+            <div class="cmd-left">
+              <span class="num-pill">4</span>
+              <div class="cmd-box">
+                <code class="cmd-pill" dir="ltr">docker compose ps -a</code>
+                <span class="cmd-alt" dir="rtl">أو المختصر:</span>
+                <code class="cmd-pill" dir="ltr">docker ps -a</code>
+              </div>
+            </div>
+            <span class="cmd-label-ar" dir="rtl">عرض جدول الحاويات</span>
+          </div>
+
+          <div class="cmd-row">
+            <div class="cmd-left">
+              <span class="num-pill">5</span>
+              <div class="cmd-box">
+                <code class="cmd-pill" dir="ltr">docker compose down</code>
+                <code class="cmd-pill" dir="ltr">docker compose up -d</code>
+              </div>
+            </div>
+            <span class="cmd-label-ar" dir="rtl">إيقاف أو تشغيل الحاويات</span>
+          </div>
+
+          <div class="cmd-row">
+            <div class="cmd-left">
+              <span class="num-pill">6</span>
+              <div class="cmd-box">
+                <code class="cmd-pill" dir="ltr">ip -4 addr</code>
+                <code class="cmd-pill" dir="ltr">sudo ufw status</code>
+              </div>
+            </div>
+            <span class="cmd-label-ar" dir="rtl">التحقق من الشبكة والجدار الناري</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Bottom 2-Column Info -->
+    <section class="bot-grid">
+      <!-- Browser & Credentials -->
+      <div class="bot-card card-emerald">
+        <div class="bot-header">
+          <div class="bot-title">Browser Access &amp; Demo Accounts</div>
+          <span class="bot-sub-ar" dir="rtl">روابط المتصفح وحسابات الموقع</span>
+        </div>
+        <div class="cred-grid">
+          <div class="cred-item">
+            <div class="cred-label">
+              <span>Main Web App</span>
+              <span dir="rtl">رابط الموقع</span>
+            </div>
+            <div class="cred-val" dir="ltr">http://192.168.56.10/</div>
+          </div>
+          <div class="cred-item">
+            <div class="cred-label">
+              <span>Swagger API Docs</span>
+              <span dir="rtl">توثيق البرمجة</span>
+            </div>
+            <div class="cred-val" dir="ltr">http://192.168.56.10/api/docs</div>
+          </div>
+          <div class="cred-item">
+            <div class="cred-label">
+              <span>Demo User (40 ratings)</span>
+              <span dir="rtl">حساب تجريبي</span>
+            </div>
+            <div class="cred-val" dir="ltr">demo / demo-pass-123</div>
+          </div>
+          <div class="cred-item">
+            <div class="cred-label">
+              <span>Admin Account</span>
+              <span dir="rtl">حساب الإدارة</span>
+            </div>
+            <div class="cred-val" dir="ltr">admin / admin-demo-pass</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 4 Containers & Safety Rule -->
+      <div class="bot-card card-purple">
+        <div class="bot-header">
+          <div class="bot-title">4 Docker Containers &amp; Data Persistence</div>
+          <span class="bot-sub-ar" dir="rtl">ماذا يحدث عند الإيقاف؟</span>
+        </div>
+        <div class="container-grid">
+          <div class="c-badge">
+            <div>
+              <div class="c-name" dir="ltr">db</div>
+              <div class="c-role" dir="ltr">PostgreSQL 16 (5432)</div>
+            </div>
+            <span class="c-state" dir="ltr">Up (healthy)</span>
+          </div>
+          <div class="c-badge">
+            <div>
+              <div class="c-name" dir="ltr">trainer</div>
+              <div class="c-role" dir="ltr">ML Model Training</div>
+            </div>
+            <span class="c-state c-state-exit" dir="ltr">Exited (0)</span>
+          </div>
+          <div class="c-badge">
+            <div>
+              <div class="c-name" dir="ltr">backend</div>
+              <div class="c-role" dir="ltr">FastAPI + Hybrid Engine</div>
+            </div>
+            <span class="c-state" dir="ltr">Up (healthy)</span>
+          </div>
+          <div class="c-badge">
+            <div>
+              <div class="c-name" dir="ltr">web</div>
+              <div class="c-role" dir="ltr">Nginx + React (:80)</div>
+            </div>
+            <span class="c-state" dir="ltr">Up (healthy)</span>
+          </div>
+        </div>
+        <div class="warn-strip">
+          <span dir="rtl">أمر <code dir="ltr">docker compose down</code> يوقف الموقع فقط ولا يمسح <code dir="ltr">cinematch_pgdata</code> أو <code dir="ltr">cinematch_modeldata</code></span>
+          <span dir="rtl">تجنّب <code class="warn-danger" dir="ltr">docker compose down -v</code></span>
+        </div>
+      </div>
+    </section>
+  </div>
+</body>
+</html>
