@@ -5,7 +5,7 @@ personalised recommendations from a **hybrid** of five recommender approaches tr
 
 | | |
 |---|---|
-| Course | Recommender Systems, team project (8 students) |
+| Course | Recommender Systems, team project (10 students) |
 | Dataset | MovieLens 1M: 6,040 users, 3,883 movies, 1,000,209 ratings (1–5), user demographics |
 | Stack | React (Vite) · FastAPI · PostgreSQL · NumPy / SciPy / scikit-learn · Nginx · Docker Compose |
 
